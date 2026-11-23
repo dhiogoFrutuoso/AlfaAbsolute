@@ -1,0 +1,332 @@
+.alfa-benefits {
+  border-top: 1px solid var(--alfa-border);
+  border-bottom: 1px solid var(--alfa-border);
+  background-color: var(--alfa-bg);
+}
+
+.alfa-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.alfa-benefits__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 32px;
+  border-right: 1px solid var(--alfa-border);
+}
+
+.alfa-benefits__item:last-child {
+  border-right: none;
+}
+
+.alfa-benefits__title {
+  font-family: var(--alfa-font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--alfa-black);
+  margin-bottom: 4px;
+}
+
+.alfa-benefits__desc {
+  font-size: 12px;
+  color: var(--alfa-text-muted);
+  line-height: 1.45;
+}
+
+.alfa-benefits__chevron {
+  color: var(--alfa-wood);
+  flex-shrink: 0;
+}
+
+.alfa-footer {
+  background-color: var(--alfa-bg);
+  padding: 64px 32px 36px;
+}
+
+.alfa-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  padding-bottom: 56px;
+  border-bottom: var(--alfa-hairline);
+}
+
+.alfa-footer__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--alfa-wood);
+  margin-bottom: 12px;
+}
+
+.alfa-footer__heading {
+  font-family: var(--alfa-font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--alfa-black);
+  max-width: 440px;
+  margin-bottom: 24px;
+}
+
+.alfa-newsletter-form {
+  display: flex;
+  align-items: stretch;
+  max-width: 440px;
+  gap: 10px;
+}
+
+.alfa-newsletter-input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--alfa-border);
+  border-radius: var(--alfa-radius-chip);
+  font-size: 13px;
+  background-color: var(--alfa-bg);
+  outline: none;
+  transition: border-color var(--alfa-transition);
+}
+
+.alfa-newsletter-input:focus {
+  border-color: var(--alfa-wood);
+}
+
+.alfa-newsletter-submit {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--alfa-radius-chip);
+  background-color: var(--alfa-black);
+  color: var(--alfa-bg);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--alfa-transition);
+}
+
+.alfa-newsletter-submit:hover {
+  background-color: var(--alfa-wood);
+}
+
+.alfa-newsletter-success {
+  max-width: 440px;
+  padding: 14px 16px;
+  border-radius: var(--alfa-radius-chip);
+  background-color: var(--alfa-surface);
+  border: 1px solid var(--alfa-wood-light);
+  font-size: 13px;
+  color: var(--alfa-text);
+}
+
+.alfa-newsletter-reset {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--alfa-wood);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.alfa-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.alfa-footer__col-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--alfa-black);
+  margin-bottom: 16px;
+}
+
+.alfa-footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alfa-footer__col a,
+.alfa-sitemap-toggle {
+  font-size: 13px;
+  color: var(--alfa-text-muted);
+  transition: color var(--alfa-transition);
+}
+
+.alfa-footer__col a:hover,
+.alfa-sitemap-toggle:hover {
+  color: var(--alfa-wood);
+}
+
+.alfa-sitemap-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alfa-sitemap-list {
+  margin-top: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--alfa-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alfa-sitemap-list a {
+  font-size: 12px;
+  color: var(--alfa-text-muted);
+}
+
+.alfa-footer__bottom {
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.alfa-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--alfa-text-muted);
+}
+
+.alfa-footer__meta-label {
+  color: var(--alfa-black);
+  font-weight: 500;
+}
+
+.alfa-footer__social a:hover {
+  color: var(--alfa-wood);
+}
+
+.alfa-footer__wordmark {
+  font-family: var(--alfa-font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: var(--alfa-black);
+}
+
+.alfa-footer__region {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--alfa-text-muted);
+}
+
+.alfa-footer__region:hover {
+  color: var(--alfa-black);
+}
+
+.alfa-concierge-wrap {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.alfa-concierge-popover {
+  width: 280px;
+  padding: 16px;
+  background-color: var(--alfa-bg);
+  border: 1px solid var(--alfa-border);
+  border-radius: var(--alfa-radius-drawer);
+  box-shadow: var(--alfa-shadow-drawer);
+}
+
+.alfa-concierge-popover__title {
+  font-family: var(--alfa-font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--alfa-black);
+  margin-bottom: 6px;
+}
+
+.alfa-concierge-popover__copy {
+  font-size: 12px;
+  color: var(--alfa-text-muted);
+  line-height: 1.5;
+}
+
+.alfa-concierge-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background-color: var(--alfa-black);
+  color: var(--alfa-bg);
+  border: 1px solid var(--alfa-wood-light);
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--alfa-transition), transform var(--alfa-transition);
+}
+
+.alfa-concierge-btn:hover {
+  background-color: var(--alfa-wood);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .alfa-benefits__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alfa-benefits__item {
+    padding: 20px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--alfa-border);
+  }
+
+  .alfa-benefits__item:last-child {
+    border-bottom: none;
+  }
+
+  .alfa-footer {
+    padding: 44px 16px 28px;
+  }
+
+  .alfa-footer__top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .alfa-newsletter-form {
+    flex-direction: column;
+  }
+
+  .alfa-footer__columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .alfa-footer__bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .alfa-footer__region {
+    justify-self: center;
+  }
+}

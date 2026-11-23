@@ -1,0 +1,250 @@
+.alfa-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--alfa-bg);
+}
+
+.alfa-announcement {
+  min-height: 42px;
+  background-color: var(--alfa-black);
+  color: var(--alfa-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px;
+  overflow: hidden;
+}
+
+.alfa-announcement__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.35;
+  animation: alfaPromoFade 360ms var(--alfa-transition);
+}
+
+.alfa-announcement__accent {
+  color: var(--alfa-wood-light);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.alfa-announcement__sep {
+  color: var(--alfa-wood-light);
+  font-size: 9px;
+}
+
+@keyframes alfaPromoFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alfa-navbar {
+  height: 68px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 32px;
+  background-color: var(--alfa-bg);
+  border-bottom: var(--alfa-hairline);
+}
+
+.alfa-navbar__left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.alfa-navbar__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alfa-navbar__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.alfa-hamburger {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px;
+  transition: opacity var(--alfa-transition);
+}
+
+.alfa-hamburger:hover {
+  opacity: 0.65;
+}
+
+.alfa-hamburger__line {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background-color: var(--alfa-black);
+}
+
+.alfa-wordmark {
+  font-family: var(--alfa-font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--alfa-black);
+  padding-left: 0.28em;
+  line-height: 1;
+  transition: color var(--alfa-transition);
+}
+
+.alfa-wordmark:hover {
+  color: var(--alfa-wood);
+}
+
+.alfa-icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--alfa-black);
+  transition: color var(--alfa-transition);
+}
+
+.alfa-icon-btn:hover,
+.alfa-icon-btn.is-active {
+  color: var(--alfa-wood);
+}
+
+.alfa-bag-badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--alfa-wood);
+  color: var(--alfa-bg);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+.alfa-search-bar {
+  background-color: var(--alfa-bg);
+  border-bottom: var(--alfa-hairline);
+  padding: 12px 32px;
+  animation: alfaSearchSlide 200ms var(--alfa-transition);
+}
+
+@keyframes alfaSearchSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alfa-search-bar__inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--alfa-black);
+  padding-bottom: 8px;
+}
+
+.alfa-search-bar__icon {
+  color: var(--alfa-text-muted);
+  flex-shrink: 0;
+}
+
+.alfa-search-bar__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--alfa-text);
+}
+
+.alfa-search-bar__input::placeholder {
+  color: var(--alfa-text-muted);
+}
+
+.alfa-search-bar__clear {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--alfa-wood);
+  padding: 2px 6px;
+}
+
+.alfa-search-bar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--alfa-text-muted);
+  padding: 2px;
+}
+
+.alfa-search-bar__close:hover {
+  color: var(--alfa-black);
+}
+
+@media (max-width: 768px) {
+  .alfa-announcement {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .alfa-announcement__text {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .alfa-navbar {
+    height: 58px;
+    padding: 0 16px;
+  }
+
+  .alfa-navbar__right {
+    gap: 10px;
+  }
+
+  .alfa-wordmark {
+    font-size: 23px;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+  }
+
+  .alfa-search-bar {
+    padding: 12px 16px;
+  }
+}

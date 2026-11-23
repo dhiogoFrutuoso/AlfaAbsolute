@@ -1,0 +1,228 @@
+.alfa-quickbuy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background-color: rgba(17, 17, 17, 0.36);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+.alfa-quickbuy-drawer {
+  width: 100%;
+  max-width: 407px;
+  background-color: var(--alfa-bg);
+  border-radius: var(--alfa-radius-drawer);
+  box-shadow: var(--alfa-shadow-drawer);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: alfaRightDrawerIn 220ms var(--alfa-transition);
+}
+
+@keyframes alfaRightDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.alfa-quickbuy__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: var(--alfa-hairline);
+}
+
+.alfa-quickbuy__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--alfa-wood);
+}
+
+.alfa-quickbuy__close {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--alfa-text-muted);
+  transition: color var(--alfa-transition);
+}
+
+.alfa-quickbuy__close:hover {
+  color: var(--alfa-black);
+}
+
+.alfa-quickbuy__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.alfa-quickbuy__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--alfa-surface);
+  overflow: hidden;
+}
+
+.alfa-quickbuy__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--alfa-wood);
+}
+
+.alfa-quickbuy__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.alfa-quickbuy__info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alfa-quickbuy__title {
+  font-family: var(--alfa-font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--alfa-black);
+}
+
+.alfa-quickbuy__concentration {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.alfa-quickbuy__notes {
+  font-size: 12px;
+  color: var(--alfa-wood-dark);
+  line-height: 1.45;
+}
+
+.alfa-quickbuy__description {
+  font-size: 13px;
+  color: var(--alfa-text-muted);
+  line-height: 1.55;
+}
+
+.alfa-quickbuy__intensity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.alfa-quickbuy__intensity-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--alfa-text-muted);
+}
+
+.alfa-quickbuy__volumes {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alfa-quickbuy__volumes-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--alfa-black);
+}
+
+.alfa-quickbuy__volumes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.alfa-volume-btn {
+  padding: 11px 12px;
+  border-radius: var(--alfa-radius-chip);
+  border: 1px solid var(--alfa-border);
+  background-color: var(--alfa-bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--alfa-text);
+  transition:
+    border-color var(--alfa-transition),
+    background-color var(--alfa-transition),
+    color var(--alfa-transition);
+}
+
+.alfa-volume-btn:hover:not(:disabled) {
+  border-color: var(--alfa-wood-light);
+}
+
+.alfa-volume-btn.is-selected {
+  border-color: var(--alfa-wood);
+  background-color: var(--alfa-wood-tint);
+  color: var(--alfa-wood-dark);
+}
+
+.alfa-volume-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.alfa-quickbuy__footer {
+  padding: 16px 22px 22px;
+  border-top: var(--alfa-hairline);
+  background-color: var(--alfa-bg);
+}
+
+.alfa-quickbuy__cta {
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--alfa-radius-chip);
+  background-color: var(--alfa-black);
+  color: var(--alfa-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--alfa-transition);
+}
+
+.alfa-quickbuy__cta:hover:not(:disabled) {
+  background-color: var(--alfa-wood);
+}
+
+@media (max-width: 768px) {
+  .alfa-quickbuy-overlay {
+    padding: 8px;
+  }
+
+  .alfa-quickbuy-drawer {
+    max-width: 100%;
+  }
+}

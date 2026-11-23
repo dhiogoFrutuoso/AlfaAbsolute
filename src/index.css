@@ -1,0 +1,128 @@
+@import './styles/tokens.css';
+
+/* Clean CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  background-color: var(--alfa-bg);
+  color: var(--alfa-text);
+}
+
+body {
+  font-family: var(--alfa-font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  background-color: var(--alfa-bg);
+  color: var(--alfa-text);
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--alfa-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--alfa-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--alfa-wood);
+}
+
+/* Luxury Editorial Utilities */
+.alfa-serif {
+  font-family: var(--alfa-font-serif);
+}
+
+.alfa-sans {
+  font-family: var(--alfa-font-sans);
+}
+
+.alfa-hairline-t {
+  border-top: var(--alfa-hairline);
+}
+
+.alfa-hairline-b {
+  border-bottom: var(--alfa-hairline);
+}
+
+.alfa-hairline-x {
+  border-left: var(--alfa-hairline);
+  border-right: var(--alfa-hairline);
+}
+
+.alfa-hairline-all {
+  border: var(--alfa-hairline);
+}
+
+.alfa-card-radius {
+  border-radius: var(--alfa-radius-card);
+}
+
+.alfa-chip-radius {
+  border-radius: var(--alfa-radius-chip);
+}
+
+.alfa-drawer-radius {
+  border-radius: var(--alfa-radius-drawer);
+}
+
+.alfa-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

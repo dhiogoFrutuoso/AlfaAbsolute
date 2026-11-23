@@ -1,0 +1,30 @@
+:root {
+  /* Palette: Preto + Branco + Amadeirado (Black + White + Warm Oak Wood) */
+  --alfa-bg: #FFFFFF;
+  --alfa-surface: #F5F2ED;
+  --alfa-surface-hover: #EFEAE2;
+  --alfa-black: #111111;
+  --alfa-charcoal: #22201E;
+  --alfa-wood: #9E6230;
+  --alfa-wood-light: #C68B59;
+  --alfa-wood-dark: #6B3F19;
+  --alfa-wood-tint: rgba(158, 98, 48, 0.08);
+  --alfa-border: #E6DFD5;
+  --alfa-text: #111111;
+  --alfa-text-muted: #6E6860;
+
+  /* Typography */
+  --alfa-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --alfa-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --alfa-radius-card: 0px;
+  --alfa-radius-chip: 4px;
+  --alfa-radius-drawer: 8px;
+
+  /* Layout & Elevation */
+  --alfa-hairline: 1px solid var(--alfa-border);
+  --alfa-hairline-dark: 1px solid var(--alfa-black);
+  --alfa-shadow-drawer: 0 20px 50px rgba(17, 17, 17, 0.14);
+  --alfa-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}

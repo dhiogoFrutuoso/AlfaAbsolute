@@ -1,0 +1,267 @@
+.alfa-grid-section {
+  width: 100%;
+  padding-bottom: 72px;
+}
+
+.alfa-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 2px;
+  row-gap: 48px;
+}
+
+.alfa-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.alfa-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--alfa-surface);
+  overflow: hidden;
+}
+
+.alfa-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--alfa-transition);
+}
+
+.alfa-card:hover .alfa-card__img {
+  transform: scale(1.03);
+}
+
+.alfa-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--alfa-wood);
+}
+
+.alfa-quick-buy-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  height: 36px;
+  width: 36px;
+  padding: 0 10px;
+  border-radius: var(--alfa-radius-chip);
+  background-color: var(--alfa-bg);
+  color: var(--alfa-black);
+  border: 1px solid var(--alfa-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.08);
+  transition:
+    width 240ms var(--alfa-transition),
+    gap 240ms var(--alfa-transition),
+    padding 240ms var(--alfa-transition),
+    border-color var(--alfa-transition),
+    color var(--alfa-transition);
+}
+
+.alfa-quick-buy-btn__icon {
+  flex-shrink: 0;
+}
+
+.alfa-quick-buy-btn__label {
+  max-width: 0;
+  opacity: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition:
+    max-width 240ms var(--alfa-transition),
+    opacity 200ms var(--alfa-transition);
+}
+
+.alfa-quick-buy-btn:hover,
+.alfa-quick-buy-btn:focus-visible {
+  width: 112px;
+  gap: 7px;
+  padding: 0 12px;
+  border-color: var(--alfa-wood);
+  color: var(--alfa-wood-dark);
+}
+
+.alfa-quick-buy-btn:hover .alfa-quick-buy-btn__label,
+.alfa-quick-buy-btn:focus-visible .alfa-quick-buy-btn__label {
+  max-width: 68px;
+  opacity: 1;
+}
+
+.alfa-card__body {
+  padding: 18px 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+}
+
+.alfa-card__title {
+  font-family: var(--alfa-font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--alfa-black);
+  line-height: 1.25;
+}
+
+.alfa-card__concentration {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.alfa-card__notes {
+  font-size: 12px;
+  color: var(--alfa-text-muted);
+  max-width: 340px;
+  line-height: 1.45;
+}
+
+.alfa-intensity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.alfa-intensity__label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--alfa-text-muted);
+}
+
+.alfa-intensity__squares {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.alfa-intensity__sq {
+  width: 8px;
+  height: 8px;
+  background-color: var(--alfa-border);
+  display: inline-block;
+}
+
+.alfa-intensity__sq.is-filled {
+  background-color: var(--alfa-wood);
+}
+
+.alfa-intensity__sq.is-half {
+  background: linear-gradient(90deg, var(--alfa-wood) 50%, var(--alfa-border) 50%);
+}
+
+.alfa-card__price {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--alfa-black);
+}
+
+.alfa-card__price-old {
+  font-size: 12px;
+  color: var(--alfa-text-muted);
+  text-decoration: line-through;
+}
+
+.alfa-grid-footer {
+  margin-top: 56px;
+  display: flex;
+  justify-content: center;
+}
+
+.alfa-show-more-btn {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--alfa-black);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  padding: 10px 18px;
+  transition: color var(--alfa-transition);
+}
+
+.alfa-show-more-btn:hover {
+  color: var(--alfa-wood);
+}
+
+.alfa-grid-empty {
+  padding: 72px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.alfa-grid-empty__title {
+  font-family: var(--alfa-font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--alfa-black);
+}
+
+.alfa-grid-empty__copy {
+  font-size: 14px;
+  color: var(--alfa-text-muted);
+  max-width: 420px;
+}
+
+@media (max-width: 768px) {
+  .alfa-grid-section {
+    padding-bottom: 52px;
+  }
+
+  .alfa-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+
+  .alfa-card__badge {
+    top: 10px;
+    left: 10px;
+    font-size: 9px;
+  }
+
+  .alfa-quick-buy-btn {
+    right: 10px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .alfa-card__body {
+    padding: 14px 10px 0;
+  }
+
+  .alfa-card__title {
+    font-size: 16px;
+  }
+
+  .alfa-card__notes {
+    font-size: 11px;
+  }
+}

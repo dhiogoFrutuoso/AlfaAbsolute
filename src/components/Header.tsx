@@ -1,0 +1,163 @@
+import { useEffect, useState } from 'react';
+import { Search, ShoppingBag, User, X } from 'lucide-react';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import {
+  resetCatalogFilters,
+  selectIsNavDrawerOpen,
+  selectIsSearchOpen,
+  selectSearchQuery,
+  setSearchOpen,
+  setSearchQuery,
+  toggleNavDrawer,
+  toggleSearch,
+} from '../store/catalogSlice';
+import { openDrawer, selectCartCount } from '../store/cartSlice';
+import './Header.css';
+
+const ANNOUNCEMENTS = [
+  {
+    accent: 'EXCLUSIVO ONLINE',
+    text: 'Presente ALFA Atelier em compras acima de R$ 1.299,00',
+  },
+  {
+    accent: 'NOVA CRIAÇÃO',
+    text: 'Descubra ALFA NOIR Elixir — intensidade amadeirada de longa duração',
+  },
+  {
+    accent: 'CORTESIA ALFA',
+    text: 'Amostras selecionadas e embalagem de assinatura em todos os pedidos',
+  },
+];
+
+export function Header() {
+  const dispatch = useAppDispatch();
+  const cartCount = useAppSelector(selectCartCount);
+  const isSearchOpen = useAppSelector(selectIsSearchOpen);
+  const searchQuery = useAppSelector(selectSearchQuery);
+  const isNavDrawerOpen = useAppSelector(selectIsNavDrawerOpen);
+
+  const [promoIndex, setPromoIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPromoIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const activePromo = ANNOUNCEMENTS[promoIndex];
+
+  return (
+    <header className="alfa-header">
+      <div className="alfa-announcement" role="region" aria-label="Destaques ALFA">
+        <p key={promoIndex} className="alfa-announcement__text">
+          <span className="alfa-announcement__accent">{activePromo.accent}</span>
+          <span className="alfa-announcement__sep" aria-hidden="true">
+            •
+          </span>
+          <span>{activePromo.text}</span>
+        </p>
+      </div>
+
+      <div className="alfa-navbar">
+        <div className="alfa-navbar__left">
+          <button
+            type="button"
+            className="alfa-hamburger"
+            onClick={() => dispatch(toggleNavDrawer())}
+            aria-label={isNavDrawerOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={isNavDrawerOpen}
+          >
+            <span className="alfa-hamburger__line" />
+            <span className="alfa-hamburger__line" />
+          </button>
+        </div>
+
+        <div className="alfa-navbar__center">
+          <a
+            href="#top"
+            className="alfa-wordmark"
+            onClick={(e) => {
+              e.preventDefault();
+              dispatch(resetCatalogFilters());
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            aria-label="ALFA — Voltar ao início do catálogo"
+          >
+            ALFA
+          </a>
+        </div>
+
+        <div className="alfa-navbar__right">
+          <button
+            type="button"
+            className={`alfa-icon-btn ${isSearchOpen ? 'is-active' : ''}`}
+            onClick={() => dispatch(toggleSearch())}
+            aria-label="Buscar fragrâncias"
+            aria-expanded={isSearchOpen}
+          >
+            <Search size={19} strokeWidth={1.5} />
+          </button>
+
+          <button
+            type="button"
+            className="alfa-icon-btn"
+            onClick={() => dispatch(openDrawer('account'))}
+            aria-label="Minha Conta"
+          >
+            <User size={19} strokeWidth={1.5} />
+          </button>
+
+          <button
+            type="button"
+            className="alfa-icon-btn alfa-bag-btn"
+            onClick={() => dispatch(openDrawer('cart'))}
+            aria-label={`Sacola com ${cartCount} ${cartCount === 1 ? 'item' : 'itens'}`}
+          >
+            <ShoppingBag size={19} strokeWidth={1.5} />
+            {cartCount > 0 && (
+              <span className="alfa-bag-badge" aria-hidden="true">
+                {cartCount}
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {isSearchOpen && (
+        <div className="alfa-search-bar" role="search">
+          <div className="alfa-search-bar__inner">
+            <Search size={16} strokeWidth={1.5} className="alfa-search-bar__icon" />
+            <input
+              type="search"
+              className="alfa-search-bar__input"
+              placeholder="Encontre em alfa.com.br"
+              value={searchQuery}
+              onChange={(e) => dispatch(setSearchQuery(e.target.value))}
+              autoFocus
+              aria-label="Encontre em alfa.com.br"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="alfa-search-bar__clear"
+                onClick={() => dispatch(setSearchQuery(''))}
+                aria-label="Limpar busca"
+              >
+                Limpar
+              </button>
+            )}
+            <button
+              type="button"
+              className="alfa-search-bar__close"
+              onClick={() => dispatch(setSearchOpen(false))}
+              aria-label="Fechar busca"
+            >
+              <X size={17} strokeWidth={1.5} />
+            </button>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
