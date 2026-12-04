@@ -1,5 +1,16 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Minus, Plus, Trash2, UserCheck, X } from 'lucide-react';
+import {
+  CheckCircle2,
+  LogOut,
+  Minus,
+  Plus,
+  ShieldCheck,
+  Trash2,
+  UserCheck,
+  X,
+} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/useAuth';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
   clearCart,
@@ -20,6 +31,8 @@ const FREE_GIFT_THRESHOLD = 1299;
 
 export function CartDrawer() {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth();
   const isOpen = useAppSelector(selectIsCartDrawerOpen);
   const activeTab = useAppSelector(selectCartActiveTab);
   const items = useAppSelector(selectCartItems);
@@ -103,25 +116,86 @@ export function CartDrawer() {
 
         {activeTab === 'account' ? (
           <div className="alfa-account-panel">
-            <div className="alfa-account-card">
-              <div className="alfa-account-card__icon">
-                <UserCheck size={22} strokeWidth={1.5} />
+            {isLoading ? (
+              <div className="alfa-account-card" role="status">
+                <p className="alfa-account-card__eyebrow">ALFA ATELIER • CONTA</p>
+                <p className="alfa-account-card__copy">Carregando sua sessão…</p>
               </div>
-              <p className="alfa-account-card__eyebrow">ALFA ATELIER • CONTA &amp; ADMIN</p>
-              <h2 className="alfa-account-card__title">Acesso Exclusivo em Preparação</h2>
-              <p className="alfa-account-card__copy">
-                Na próxima etapa, esta área contará com autenticação por e-mail e senha
-                (<code>UserAccount</code>), histórico de pedidos e o painel de
-                gerenciamento de produtos do ALFA Atelier (<code>AdminProductPayload</code>).
-              </p>
-              <button
-                type="button"
-                className="alfa-account-card__btn"
-                onClick={() => dispatch(setActiveTab('cart'))}
-              >
-                Voltar para a Sacola
-              </button>
-            </div>
+            ) : isAuthenticated && user ? (
+              <div className="alfa-account-card">
+                <div className="alfa-account-card__icon">
+                  <UserCheck size={22} strokeWidth={1.5} />
+                </div>
+                <p className="alfa-account-card__eyebrow">
+                  {isAdmin ? 'ALFA ATELIER • ADMINISTRADOR' : 'ALFA ATELIER • MEMBRO'}
+                </p>
+                <h2 className="alfa-account-card__title">{user.username}</h2>
+                <p className="alfa-account-card__copy">{user.email}</p>
+
+                <div className="alfa-account-card__actions">
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      className="alfa-account-card__btn alfa-account-card__btn--wood"
+                      onClick={() => {
+                        dispatch(closeDrawer());
+                        navigate('/admin');
+                      }}
+                    >
+                      <ShieldCheck size={15} strokeWidth={1.6} aria-hidden="true" />
+                      <span>Painel Admin</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    className="alfa-account-card__btn alfa-account-card__btn--outline"
+                    onClick={async () => {
+                      await logout();
+                      dispatch(closeDrawer());
+                      navigate('/');
+                    }}
+                  >
+                    <LogOut size={15} strokeWidth={1.6} aria-hidden="true" />
+                    <span>Sair</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="alfa-account-card">
+                <div className="alfa-account-card__icon">
+                  <UserCheck size={22} strokeWidth={1.5} />
+                </div>
+                <p className="alfa-account-card__eyebrow">ALFA ATELIER • MINHA CONTA</p>
+                <h2 className="alfa-account-card__title">Acesso Exclusivo ALFA</h2>
+                <p className="alfa-account-card__copy">
+                  Entre com sua conta ou cadastre-se para manter sua sessão ativa com
+                  segurança no ALFA Atelier.
+                </p>
+                <div className="alfa-account-card__actions">
+                  <button
+                    type="button"
+                    className="alfa-account-card__btn"
+                    onClick={() => {
+                      dispatch(closeDrawer());
+                      navigate('/login');
+                    }}
+                  >
+                    Entrar
+                  </button>
+                  <button
+                    type="button"
+                    className="alfa-account-card__btn alfa-account-card__btn--outline"
+                    onClick={() => {
+                      dispatch(closeDrawer());
+                      navigate('/register');
+                    }}
+                  >
+                    Criar conta
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         ) : checkoutDone ? (
           <div className="alfa-cart-empty">

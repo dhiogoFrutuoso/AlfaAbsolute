@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Search, ShoppingBag, User, X } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/useAuth';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
   resetCatalogFilters,
@@ -31,6 +33,9 @@ const ANNOUNCEMENTS = [
 
 export function Header() {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { isAuthenticated, user } = useAuth();
   const cartCount = useAppSelector(selectCartCount);
   const isSearchOpen = useAppSelector(selectIsSearchOpen);
   const searchQuery = useAppSelector(selectSearchQuery);
@@ -75,12 +80,16 @@ export function Header() {
 
         <div className="alfa-navbar__center">
           <a
-            href="#top"
+            href="/"
             className="alfa-wordmark"
             onClick={(e) => {
               e.preventDefault();
               dispatch(resetCatalogFilters());
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (location.pathname !== '/') {
+                navigate('/');
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
             }}
             aria-label="ALFA — Voltar ao início do catálogo"
           >
@@ -101,9 +110,9 @@ export function Header() {
 
           <button
             type="button"
-            className="alfa-icon-btn"
+            className={`alfa-icon-btn ${isAuthenticated ? 'is-active' : ''}`}
             onClick={() => dispatch(openDrawer('account'))}
-            aria-label="Minha Conta"
+            aria-label={isAuthenticated && user ? `Minha Conta (${user.username})` : 'Minha Conta'}
           >
             <User size={19} strokeWidth={1.5} />
           </button>

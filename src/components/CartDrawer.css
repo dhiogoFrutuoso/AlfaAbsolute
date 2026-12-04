@@ -374,9 +374,20 @@
   color: var(--alfa-wood-dark);
 }
 
+.alfa-account-card__actions {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .alfa-account-card__btn {
-  margin-top: 8px;
   padding: 11px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border-radius: var(--alfa-radius-chip);
   background-color: var(--alfa-black);
   color: var(--alfa-bg);
@@ -384,11 +395,30 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color var(--alfa-transition);
+  transition: background-color var(--alfa-transition), border-color var(--alfa-transition), color var(--alfa-transition);
 }
 
 .alfa-account-card__btn:hover {
   background-color: var(--alfa-wood);
+}
+
+.alfa-account-card__btn--wood {
+  background-color: var(--alfa-wood);
+}
+
+.alfa-account-card__btn--wood:hover {
+  background-color: var(--alfa-wood-dark);
+}
+
+.alfa-account-card__btn--outline {
+  background-color: transparent;
+  color: var(--alfa-black);
+  border: 1px solid var(--alfa-black);
+}
+
+.alfa-account-card__btn--outline:hover {
+  background-color: var(--alfa-black);
+  color: var(--alfa-bg);
 }
 
 @media (max-width: 768px) {
