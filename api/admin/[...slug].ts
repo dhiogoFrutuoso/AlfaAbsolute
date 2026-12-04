@@ -33,7 +33,7 @@ function getAdminSegments(req: VercelRequest): string[] {
       .map((s) => s.trim())
       .filter(Boolean);
   }
-  const slug = req.query.slug;
+  const slug = req.query['...slug'] ?? req.query.slug;
   if (Array.isArray(slug)) return slug.filter(Boolean);
   if (typeof slug === 'string' && slug.trim()) {
     return slug

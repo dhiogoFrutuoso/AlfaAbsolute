@@ -80,14 +80,18 @@ export function maskSensitiveData(
 
 /**
  * Checks for HTTP Parameter Pollution (duplicate query string keys).
+ * Ignores Vercel's internal catch-all route parameter (`slug` / `...slug`).
  */
 export function hasDuplicateQueryParams(req: VercelRequest): boolean {
   const query = req.query;
-  if (!query || typeof query !== 'object') return false;
-
-  for (const val of Object.values(query)) {
-    if (Array.isArray(val)) {
-      return true;
+  if (query && typeof query === 'object') {
+    for (const [key, val] of Object.entries(query)) {
+      if (key === 'slug' || key === '...slug' || key === '__route') {
+        continue;
+      }
+      if (Array.isArray(val)) {
+        return true;
+      }
     }
   }
 
@@ -97,6 +101,9 @@ export function hasDuplicateQueryParams(req: VercelRequest): boolean {
     const params = new URLSearchParams(rawUrl.slice(queryIndex + 1));
     const seen = new Set<string>();
     for (const key of params.keys()) {
+      if (key === '...slug' || key === 'slug') {
+        continue;
+      }
       if (seen.has(key)) {
         return true;
       }

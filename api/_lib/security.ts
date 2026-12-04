@@ -188,7 +188,14 @@ export function withApiHandler(
         throw new AppError(400, 'Parâmetros de consulta inválidos.', 'HPP_DETECTED');
       }
 
-      if (hasUnsafeMongoKeys(req.query)) {
+      const sanitizedQueryForCheck =
+        req.query && typeof req.query === 'object'
+          ? Object.fromEntries(
+              Object.entries(req.query).filter(([key]) => key !== '...slug'),
+            )
+          : req.query;
+
+      if (hasUnsafeMongoKeys(sanitizedQueryForCheck)) {
         await recordSecurityLog({
           req,
           event: 'NOSQL_INJECTION_BLOCKED',
