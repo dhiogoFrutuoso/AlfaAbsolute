@@ -223,12 +223,21 @@
 }
 
 .alfa-footer__wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--alfa-font-serif);
   font-size: 22px;
   font-weight: 500;
   letter-spacing: 0.28em;
-  padding-left: 0.28em;
   color: var(--alfa-black);
+}
+
+.alfa-footer__logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .alfa-footer__region {

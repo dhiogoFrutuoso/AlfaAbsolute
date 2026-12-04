@@ -107,15 +107,24 @@
 }
 
 .alfa-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--alfa-font-serif);
   font-size: 28px;
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--alfa-black);
-  padding-left: 0.28em;
   line-height: 1;
   transition: color var(--alfa-transition);
+}
+
+.alfa-wordmark__logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .alfa-wordmark:hover {
@@ -288,9 +297,14 @@
   }
 
   .alfa-wordmark {
-    font-size: 22px;
-    letter-spacing: 0.22em;
-    padding-left: 0.22em;
+    font-size: 20px;
+    letter-spacing: 0.2em;
+    gap: 6px;
+  }
+
+  .alfa-wordmark__logo {
+    width: 24px;
+    height: 24px;
   }
 
   .alfa-search-bar {

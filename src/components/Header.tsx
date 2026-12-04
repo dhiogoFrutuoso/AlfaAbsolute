@@ -93,7 +93,13 @@ export function Header() {
             }}
             aria-label="ALFA — Voltar ao início do catálogo"
           >
-            ALFA
+            <img
+              src="/images/alfa-logo.png"
+              alt=""
+              className="alfa-wordmark__logo"
+              aria-hidden="true"
+            />
+            <span>ALFA</span>
           </a>
         </div>
 

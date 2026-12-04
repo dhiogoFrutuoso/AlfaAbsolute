@@ -108,7 +108,15 @@ export function NavDrawer() {
               <span>Fragrâncias</span>
             </button>
           ) : (
-            <span className="alfa-nav-brand">ALFA ATELIER</span>
+            <span className="alfa-nav-brand">
+              <img
+                src="/images/alfa-logo.png"
+                alt=""
+                className="alfa-nav-brand__logo"
+                aria-hidden="true"
+              />
+              <span>ALFA ATELIER</span>
+            </span>
           )}
 
           <button

@@ -33,7 +33,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   let title = DEFAULT_TITLE;
   let description = DEFAULT_DESCRIPTION;
-  let imageUrl = `${SITE_ORIGIN}/images/alfa-absolute-edp.jpg`;
+  let imageUrl = `${SITE_ORIGIN}/images/alfa-logo.png`;
   let canonicalUrl = `${SITE_ORIGIN}/`;
   let ogType = 'website';
 

@@ -32,7 +32,7 @@
       "destination": "/api/og"
     },
     {
-      "source": "/((?!api/|assets/|images/|favicon\\.svg|icons\\.svg).*)",
+      "source": "/((?!api/|assets/|images/|favicon\\.svg|favicon\\.png|icons\\.svg).*)",
       "destination": "/index.html"
     }
   ],

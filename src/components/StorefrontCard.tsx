@@ -91,7 +91,13 @@ export function StorefrontCard({ product, highlight = false }: StorefrontCardPro
             loading="lazy"
           />
         ) : (
-          <div className="alfa-store-card__placeholder">ALFA</div>
+          <div className="alfa-store-card__placeholder">
+            <img
+              src="/images/alfa-logo.png"
+              alt="Alfa Absolute"
+              style={{ width: 64, height: 64, objectFit: 'contain', opacity: 0.7 }}
+            />
+          </div>
         )}
       </Link>
 

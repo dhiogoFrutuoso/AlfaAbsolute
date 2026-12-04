@@ -148,7 +148,15 @@ export function Footer() {
           <a href="#footer">YouTube</a>
         </div>
 
-        <span className="alfa-footer__wordmark">ALFA</span>
+        <span className="alfa-footer__wordmark">
+          <img
+            src="/images/alfa-logo.png"
+            alt=""
+            className="alfa-footer__logo"
+            aria-hidden="true"
+          />
+          <span>ALFA</span>
+        </span>
 
         <button type="button" className="alfa-footer__region">
           <span>Brasil (Português)</span>
