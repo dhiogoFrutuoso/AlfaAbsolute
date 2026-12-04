@@ -4,15 +4,8 @@ export const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,30}$/;
 
 export const passwordSchema = z
   .string()
-  .min(8, 'A senha deve ter no mínimo 8 caracteres.')
-  .max(128, 'A senha deve ter no máximo 128 caracteres.')
-  .refine((val) => /[a-z]/.test(val), 'A senha deve conter ao menos uma letra minúscula.')
-  .refine((val) => /[A-Z]/.test(val), 'A senha deve conter ao menos uma letra maiúscula.')
-  .refine((val) => /\d/.test(val), 'A senha deve conter ao menos um número.')
-  .refine(
-    (val) => /[^a-zA-Z0-9]/.test(val),
-    'A senha deve conter ao menos um caractere especial.',
-  );
+  .min(6, 'A senha deve ter no mínimo 6 caracteres.')
+  .max(128, 'A senha deve ter no máximo 128 caracteres.');
 
 export const registerSchema = z
   .object({

@@ -11,16 +11,7 @@ import { preloadRecaptcha } from '../services/recaptcha';
 import './AuthPages.css';
 
 const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,30}$/;
-
-function evaluatePassword(password: string) {
-  return {
-    minLength: password.length >= 8,
-    hasLower: /[a-z]/.test(password),
-    hasUpper: /[A-Z]/.test(password),
-    hasNumber: /\d/.test(password),
-    hasSpecial: /[^a-zA-Z0-9]/.test(password),
-  };
-}
+const MIN_PASSWORD_LENGTH = 6;
 
 export function RegisterPage() {
   const { register, isAuthenticated, isLoading } = useAuth();
@@ -41,14 +32,6 @@ export function RegisterPage() {
   if (!isLoading && isAuthenticated) {
     return <Navigate to="/" replace />;
   }
-
-  const rules = evaluatePassword(password);
-  const isPasswordStrong =
-    rules.minLength &&
-    rules.hasLower &&
-    rules.hasUpper &&
-    rules.hasNumber &&
-    rules.hasSpecial;
 
   const handlePasswordKeyEvent = (event: KeyboardEvent<HTMLInputElement>) => {
     setCapsLockOn(event.getModifierState('CapsLock'));
@@ -74,8 +57,8 @@ export function RegisterPage() {
       return;
     }
 
-    if (!isPasswordStrong) {
-      setErrorMessage('A senha ainda não atende a todos os requisitos mínimos de segurança.');
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setErrorMessage(`A senha deve ter no mínimo ${MIN_PASSWORD_LENGTH} caracteres.`);
       return;
     }
 
@@ -125,7 +108,7 @@ export function RegisterPage() {
                 id="register-username"
                 name="username"
                 type="text"
-                autoComplete="username"
+                autoComplete="nickname"
                 required
                 minLength={3}
                 maxLength={30}
@@ -175,7 +158,7 @@ export function RegisterPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   onKeyDown={handlePasswordKeyEvent}
                   onKeyUp={handlePasswordKeyEvent}
-                  placeholder="Crie uma senha forte"
+                  placeholder="Mínimo de 6 caracteres"
                   className="alfa-field__input alfa-field__input--password"
                 />
                 <button
@@ -201,28 +184,7 @@ export function RegisterPage() {
                 </p>
               )}
 
-              <div className="alfa-password-rules" aria-label="Requisitos de força da senha">
-                <span className={`alfa-password-rule ${rules.minLength ? 'is-met' : ''}`}>
-                  <span className="alfa-password-rule__dot" aria-hidden="true" />
-                  Mínimo 8 caracteres
-                </span>
-                <span className={`alfa-password-rule ${rules.hasUpper ? 'is-met' : ''}`}>
-                  <span className="alfa-password-rule__dot" aria-hidden="true" />
-                  Letra maiúscula
-                </span>
-                <span className={`alfa-password-rule ${rules.hasLower ? 'is-met' : ''}`}>
-                  <span className="alfa-password-rule__dot" aria-hidden="true" />
-                  Letra minúscula
-                </span>
-                <span className={`alfa-password-rule ${rules.hasNumber ? 'is-met' : ''}`}>
-                  <span className="alfa-password-rule__dot" aria-hidden="true" />
-                  Número
-                </span>
-                <span className={`alfa-password-rule ${rules.hasSpecial ? 'is-met' : ''}`}>
-                  <span className="alfa-password-rule__dot" aria-hidden="true" />
-                  Caractere especial
-                </span>
-              </div>
+              <span className="alfa-field__hint">Mínimo de 6 caracteres.</span>
             </div>
 
             <button
