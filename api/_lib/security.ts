@@ -266,9 +266,15 @@ function handleApiError(error: unknown, res: VercelResponse): void {
     return;
   }
 
-  // Never expose stack traces, collection names, or raw MongoDB errors in production
-  if (!isProduction()) {
-    console.error('[ALFA API Error]', error);
+  // Never expose stack traces, collection names, or raw MongoDB errors to the client.
+  // Log a redacted server-side diagnostic message for Vercel Runtime Logs.
+  const safeMessage =
+    error instanceof Error
+      ? `${error.name}: ${error.message.replace(/mongodb(\+srv)?:\/\/[^@\s]+@/gi, 'mongodb$1://[REDACTED]@')}`
+      : 'Unknown server error';
+  console.error('[ALFA API Error]', safeMessage);
+  if (!isProduction() && error instanceof Error && error.stack) {
+    console.error(error.stack);
   }
 
   res.status(500).json({
