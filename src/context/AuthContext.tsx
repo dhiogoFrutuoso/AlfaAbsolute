@@ -53,23 +53,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const login = useCallback(async (email: string, password: string): Promise<AuthUser> => {
-    const recaptchaToken = await executeRecaptcha('login');
-    const data = await apiRequest<AuthResponse>('/api/auth/login', {
-      method: 'POST',
-      body: { email, password, recaptchaToken },
-      skipAutoRefresh: true,
-    });
-    setUser(data.user);
-    return data.user;
-  }, []);
+  const login = useCallback(
+    async (email: string, password: string, acceptedTerms: boolean): Promise<AuthUser> => {
+      const recaptchaToken = await executeRecaptcha('login');
+      const data = await apiRequest<AuthResponse>('/api/auth/login', {
+        method: 'POST',
+        body: { email, password, acceptedTerms, recaptchaToken },
+        skipAutoRefresh: true,
+      });
+      setUser(data.user);
+      return data.user;
+    },
+    [],
+  );
 
   const register = useCallback(
-    async (username: string, email: string, password: string): Promise<AuthUser> => {
+    async (
+      username: string,
+      email: string,
+      password: string,
+      acceptedTerms: boolean,
+    ): Promise<AuthUser> => {
       const recaptchaToken = await executeRecaptcha('register');
       const data = await apiRequest<AuthResponse>('/api/auth/register', {
         method: 'POST',
-        body: { username, email, password, recaptchaToken },
+        body: { username, email, password, acceptedTerms, recaptchaToken },
         skipAutoRefresh: true,
       });
       setUser(data.user);

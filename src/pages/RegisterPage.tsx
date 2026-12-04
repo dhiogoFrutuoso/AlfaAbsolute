@@ -4,7 +4,9 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { CartDrawer } from '../components/CartDrawer';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
+import { LegalModal } from '../components/LegalModal';
 import { NavDrawer } from '../components/NavDrawer';
+import type { LegalDocKey } from '../content/legalContent';
 import { useAuth } from '../context/useAuth';
 import { ApiError } from '../services/api';
 import { preloadRecaptcha } from '../services/recaptcha';
@@ -20,6 +22,8 @@ export function RegisterPage() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [legalModalDoc, setLegalModalDoc] = useState<LegalDocKey | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [capsLockOn, setCapsLockOn] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -62,9 +66,14 @@ export function RegisterPage() {
       return;
     }
 
+    if (!acceptedTerms) {
+      setErrorMessage('Você deve ler e concordar com os Termos de Uso e a Política de Privacidade.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      await register(trimmedUsername, trimmedEmail, password);
+      await register(trimmedUsername, trimmedEmail, password, acceptedTerms);
       navigate('/', { replace: true });
     } catch (error: unknown) {
       if (error instanceof ApiError || error instanceof Error) {
@@ -187,10 +196,39 @@ export function RegisterPage() {
               <span className="alfa-field__hint">Mínimo de 6 caracteres.</span>
             </div>
 
+            <label className="alfa-terms-check">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(e) => setAcceptedTerms(e.target.checked)}
+                disabled={isSubmitting}
+                required
+              />
+              <span>
+                Li e concordo com os{' '}
+                <button
+                  type="button"
+                  className="alfa-terms-check__link"
+                  onClick={() => setLegalModalDoc('terms')}
+                >
+                  Termos de Uso
+                </button>{' '}
+                e a{' '}
+                <button
+                  type="button"
+                  className="alfa-terms-check__link"
+                  onClick={() => setLegalModalDoc('privacy')}
+                >
+                  Política de Privacidade
+                </button>
+                .
+              </span>
+            </label>
+
             <button
               type="submit"
               className="alfa-auth-submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || !acceptedTerms}
               aria-busy={isSubmitting}
             >
               {isSubmitting ? (
@@ -237,6 +275,7 @@ export function RegisterPage() {
 
       <Footer />
       <CartDrawer />
+      <LegalModal docKey={legalModalDoc} onClose={() => setLegalModalDoc(null)} />
     </div>
   );
 }

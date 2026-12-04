@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { ChevronDown, ChevronRight, MessageSquare } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
 export function Footer() {
@@ -102,13 +103,13 @@ export function Footer() {
             <h3 className="alfa-footer__col-title">Termos Legais</h3>
             <ul>
               <li>
-                <a href="#footer">Política de Privacidade</a>
+                <Link to="/politica-de-privacidade">Política de Privacidade</Link>
               </li>
               <li>
-                <a href="#footer">Termos de Uso</a>
+                <Link to="/termos-de-uso">Termos de Uso</Link>
               </li>
               <li>
-                <a href="#footer">Gestão de Cookies</a>
+                <Link to="/politica-de-privacidade">Gestão de Cookies</Link>
               </li>
               <li>
                 <button

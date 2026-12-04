@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Search, ShoppingBag, User, X } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, Search, ShoppingBag, User, X } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
@@ -98,11 +98,22 @@ export function Header() {
         </div>
 
         <div className="alfa-navbar__right">
+          {isAuthenticated && user?.role === 'admin' && (
+            <Link
+              to="/escritorio"
+              className={`alfa-dashboard-btn ${location.pathname === '/escritorio' ? 'is-active' : ''}`}
+              aria-label="Acessar Dashboard Administrativo"
+            >
+              <LayoutDashboard size={15} strokeWidth={1.6} aria-hidden="true" />
+              <span>Dashboard</span>
+            </Link>
+          )}
+
           <button
             type="button"
             className={`alfa-icon-btn ${isSearchOpen ? 'is-active' : ''}`}
             onClick={() => dispatch(toggleSearch())}
-            aria-label="Buscar fragrâncias"
+            aria-label="Buscar produtos"
             aria-expanded={isSearchOpen}
           >
             <Search size={19} strokeWidth={1.5} />
@@ -140,11 +151,16 @@ export function Header() {
             <input
               type="search"
               className="alfa-search-bar__input"
-              placeholder="Encontre em alfa.com.br"
+              placeholder="Buscar produtos, ofertas ou combos..."
               value={searchQuery}
-              onChange={(e) => dispatch(setSearchQuery(e.target.value))}
+              onChange={(e) => {
+                dispatch(setSearchQuery(e.target.value));
+                if (location.pathname !== '/') {
+                  navigate('/');
+                }
+              }}
               autoFocus
-              aria-label="Encontre em alfa.com.br"
+              aria-label="Buscar produtos na Alfa Absolute"
             />
             {searchQuery && (
               <button

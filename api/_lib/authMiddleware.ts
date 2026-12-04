@@ -1,20 +1,31 @@
-import type { VercelRequest } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { recordSecurityLog } from './audit.js';
 import { getCollections } from './db.js';
 import type { UserDocument } from './models.js';
 import { AppError } from './security.js';
-import { ACCESS_TOKEN_COOKIE, parseCookies, verifyAccessToken, type AccessTokenPayload } from './tokens.js';
+import {
+  ACCESS_TOKEN_COOKIE,
+  clearAuthCookies,
+  parseCookies,
+  verifyAccessToken,
+  type AccessTokenPayload,
+} from './tokens.js';
 
 export interface AuthenticatedContext {
   token: AccessTokenPayload;
   userId: ObjectId;
+  user: UserDocument;
 }
 
 /**
- * Validates the HttpOnly Access Token JWT cookie and returns the authenticated identity.
+ * Validates the HttpOnly Access Token JWT cookie AND checks MongoDB in real time
+ * to immediately block any user with `isBlocked === true` or inactive status.
  */
-export async function requireAuth(req: VercelRequest): Promise<AuthenticatedContext> {
+export async function requireAuth(
+  req: VercelRequest,
+  res?: VercelResponse,
+): Promise<AuthenticatedContext> {
   const cookies = parseCookies(req);
   const accessToken = cookies[ACCESS_TOKEN_COOKIE];
 
@@ -27,23 +38,48 @@ export async function requireAuth(req: VercelRequest): Promise<AuthenticatedCont
     throw new AppError(401, 'Sessão expirada ou inválida.', 'INVALID_ACCESS_TOKEN');
   }
 
+  const userId = new ObjectId(payload.sub);
+  const { users } = await getCollections();
+  const user = await users.findOne({ _id: userId });
+
+  if (!user) {
+    if (res) clearAuthCookies(res);
+    throw new AppError(401, 'Sessão inválida.', 'ACCOUNT_NOT_FOUND');
+  }
+
+  if (user.isBlocked === true) {
+    if (res) clearAuthCookies(res);
+    throw new AppError(
+      403,
+      'Sua conta foi bloqueada por motivos de segurança.',
+      'ACCOUNT_BLOCKED',
+    );
+  }
+
+  if (!user.isActive) {
+    if (res) clearAuthCookies(res);
+    throw new AppError(401, 'Conta inativa.', 'ACCOUNT_INACTIVE');
+  }
+
   return {
     token: payload,
-    userId: new ObjectId(payload.sub),
+    userId,
+    user,
   };
 }
 
 /**
- * Chained after requireAuth: queries MongoDB in real time to verify that the user
- * still exists, is active, and holds role === 'admin'. Never trusts JWT claims alone.
+ * Chained after requireAuth: confirms in real time from MongoDB that the user
+ * is active, not blocked, and holds role === 'admin'. Never trusts JWT claims alone.
  */
-export async function requireAdmin(req: VercelRequest): Promise<UserDocument> {
-  const auth = await requireAuth(req);
-  const { users } = await getCollections();
+export async function requireAdmin(
+  req: VercelRequest,
+  res?: VercelResponse,
+): Promise<UserDocument> {
+  const auth = await requireAuth(req, res);
+  const { user } = auth;
 
-  const user = await users.findOne({ _id: auth.userId });
-
-  if (!user || !user.isActive || user.role !== 'admin') {
+  if (!user.isActive || user.isBlocked === true || user.role !== 'admin') {
     await recordSecurityLog({
       req,
       event: 'ADMIN_ACCESS_DENIED',
@@ -51,20 +87,13 @@ export async function requireAdmin(req: VercelRequest): Promise<UserDocument> {
       email: auth.token.email,
       metadata: {
         tokenRole: auth.token.role,
-        dbRole: user?.role ?? 'not_found',
-        isActive: user?.isActive ?? false,
+        dbRole: user.role,
+        isActive: user.isActive,
+        isBlocked: Boolean(user.isBlocked),
       },
     });
     throw new AppError(403, 'Acesso restrito a administradores.', 'ADMIN_FORBIDDEN');
   }
-
-  await recordSecurityLog({
-    req,
-    event: 'ADMIN_ACCESS',
-    userId: user._id,
-    email: user.email,
-    metadata: { method: req.method ?? 'GET' },
-  });
 
   return user;
 }

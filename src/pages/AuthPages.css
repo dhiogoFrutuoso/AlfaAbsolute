@@ -202,6 +202,41 @@
   background-color: var(--alfa-wood);
 }
 
+.alfa-terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background-color: var(--alfa-surface);
+  border: var(--alfa-hairline);
+  border-radius: var(--alfa-radius-chip);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--alfa-text);
+  cursor: pointer;
+}
+
+.alfa-terms-check input[type='checkbox'] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--alfa-wood);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.alfa-terms-check__link {
+  color: var(--alfa-black);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--alfa-transition);
+}
+
+.alfa-terms-check__link:hover {
+  color: var(--alfa-wood);
+}
+
 .alfa-auth-submit {
   margin-top: 6px;
   width: 100%;

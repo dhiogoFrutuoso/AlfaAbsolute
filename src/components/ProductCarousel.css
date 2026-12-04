@@ -1,0 +1,103 @@
+.alfa-carousel-section {
+  padding: 40px 32px;
+  border-bottom: var(--alfa-hairline);
+}
+
+.alfa-carousel-section.is-highlight {
+  background-color: var(--alfa-surface);
+  border-top: var(--alfa-hairline);
+}
+
+.alfa-carousel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.alfa-carousel-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--alfa-wood);
+  margin-bottom: 6px;
+}
+
+.alfa-carousel-title {
+  font-family: var(--alfa-font-serif);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--alfa-black);
+}
+
+.alfa-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alfa-carousel-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--alfa-radius-chip);
+  border: var(--alfa-hairline);
+  background-color: var(--alfa-bg);
+  color: var(--alfa-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color var(--alfa-transition),
+    background-color var(--alfa-transition),
+    color var(--alfa-transition);
+}
+
+.alfa-carousel-arrow:hover {
+  border-color: var(--alfa-black);
+  background-color: var(--alfa-black);
+  color: var(--alfa-bg);
+}
+
+.alfa-carousel-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.alfa-carousel-slide {
+  flex: 0 0 calc((100% - 54px) / 4);
+  min-width: 260px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1100px) {
+  .alfa-carousel-slide {
+    flex: 0 0 calc((100% - 36px) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .alfa-carousel-section {
+    padding: 28px 16px;
+  }
+
+  .alfa-carousel-controls {
+    display: none;
+  }
+
+  .alfa-carousel-track {
+    gap: 12px;
+  }
+
+  .alfa-carousel-slide {
+    flex: 0 0 78%;
+    min-width: 220px;
+  }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
-  CheckCircle2,
   LogOut,
+  MessageCircle,
   Minus,
   Plus,
   ShieldCheck,
@@ -25,9 +25,12 @@ import {
   updateQuantity,
 } from '../store/cartSlice';
 import { formatBRL } from '../utils/format';
+import {
+  buildCartWhatsAppUrl,
+  getWhatsAppNumber,
+  trackWhatsAppClick,
+} from '../utils/whatsapp';
 import './CartDrawer.css';
-
-const FREE_GIFT_THRESHOLD = 1299;
 
 export function CartDrawer() {
   const dispatch = useAppDispatch();
@@ -39,14 +42,12 @@ export function CartDrawer() {
   const cartCount = useAppSelector(selectCartCount);
   const subtotal = useAppSelector(selectCartSubtotal);
 
-  const [checkoutDone, setCheckoutDone] = useState<{
-    total: number;
-    count: number;
-  } | null>(null);
+  const [whatsappNotice, setWhatsappNotice] = useState<string | null>(null);
+  const hasWhatsApp = Boolean(getWhatsAppNumber());
 
   useEffect(() => {
     if (!isOpen) {
-      setCheckoutDone(null);
+      setWhatsappNotice(null);
       return;
     }
 
@@ -61,12 +62,32 @@ export function CartDrawer() {
 
   if (!isOpen) return null;
 
-  const progressRatio = Math.min(100, Math.round((subtotal / FREE_GIFT_THRESHOLD) * 100));
-  const remainingForGift = Math.max(0, FREE_GIFT_THRESHOLD - subtotal);
+  const handleWhatsAppCheckout = () => {
+    if (items.length === 0) return;
 
-  const handleCheckout = () => {
-    setCheckoutDone({ total: subtotal, count: cartCount });
-    dispatch(clearCart());
+    const url = buildCartWhatsAppUrl(
+      items.map((item) => ({
+        productId: item.productId,
+        title: item.name,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice,
+      })),
+      subtotal,
+    );
+
+    if (!url) {
+      setWhatsappNotice(
+        'O número oficial de WhatsApp ainda não foi configurado neste ambiente.',
+      );
+      return;
+    }
+
+    trackWhatsAppClick({
+      productIds: items.map((item) => item.productId),
+      source: 'cart',
+    });
+
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -139,11 +160,11 @@ export function CartDrawer() {
                       className="alfa-account-card__btn alfa-account-card__btn--wood"
                       onClick={() => {
                         dispatch(closeDrawer());
-                        navigate('/admin');
+                        navigate('/escritorio');
                       }}
                     >
                       <ShieldCheck size={15} strokeWidth={1.6} aria-hidden="true" />
-                      <span>Painel Admin</span>
+                      <span>Dashboard</span>
                     </button>
                   )}
 
@@ -170,7 +191,7 @@ export function CartDrawer() {
                 <h2 className="alfa-account-card__title">Acesso Exclusivo ALFA</h2>
                 <p className="alfa-account-card__copy">
                   Entre com sua conta ou cadastre-se para manter sua sessão ativa com
-                  segurança no ALFA Atelier.
+                  segurança na Alfa Absolute.
                 </p>
                 <div className="alfa-account-card__actions">
                   <button
@@ -197,82 +218,40 @@ export function CartDrawer() {
               </div>
             )}
           </div>
-        ) : checkoutDone ? (
-          <div className="alfa-cart-empty">
-            <CheckCircle2 size={36} strokeWidth={1.4} className="alfa-checkout-icon" />
-            <h2 className="alfa-cart-empty__title">Pedido Confirmado</h2>
-            <p className="alfa-cart-empty__copy">
-              Recebemos sua seleção de {checkoutDone.count}{' '}
-              {checkoutDone.count === 1 ? 'item' : 'itens'} no total de{' '}
-              <strong>{formatBRL(checkoutDone.total)}</strong>. Suas fragrâncias serão
-              preparadas em embalagem exclusiva ALFA Atelier.
-            </p>
-            <button
-              type="button"
-              className="alfa-cart-continue"
-              onClick={() => {
-                setCheckoutDone(null);
-                dispatch(closeDrawer());
-              }}
-            >
-              Continue comprando
-            </button>
-          </div>
         ) : items.length === 0 ? (
           <div className="alfa-cart-empty">
             <p className="alfa-cart-empty__title">
               Você não tem nenhum produto na sua sacola
             </p>
             <p className="alfa-cart-empty__copy">
-              Explore a coleção de fragrâncias amadeiradas ALFA e escolha seu próximo rastro.
+              Adicione seus produtos de interesse à sacola para enviar seu pedido organizado diretamente pelo WhatsApp.
             </p>
             <button
               type="button"
               className="alfa-cart-continue"
               onClick={() => dispatch(closeDrawer())}
             >
-              Continue comprando
+              Continuar explorando
             </button>
           </div>
         ) : (
           <>
-            <div className="alfa-cart-gift">
-              <div className="alfa-cart-gift__row">
-                <span>
-                  {remainingForGift === 0
-                    ? 'Você desbloqueou o Presente ALFA Atelier.'
-                    : `Faltam ${formatBRL(remainingForGift)} para o Presente ALFA Atelier (${formatBRL(FREE_GIFT_THRESHOLD)}).`}
-                </span>
-                <span className="alfa-cart-gift__pct">{progressRatio}%</span>
-              </div>
-              <div className="alfa-cart-gift__track" aria-hidden="true">
-                <div
-                  className="alfa-cart-gift__fill"
-                  style={{ width: `${progressRatio}%` }}
-                />
-              </div>
-            </div>
-
             <ul className="alfa-cart-list">
               {items.map((item) => (
                 <li key={`${item.productId}-${item.sku}`} className="alfa-cart-item">
                   <div className="alfa-cart-item__media">
-                    <img
-                      src={item.image}
-                      alt={`${item.name} ${item.concentration}`}
-                    />
+                    {item.image ? (
+                      <img src={item.image} alt={item.name} />
+                    ) : null}
                   </div>
 
                   <div className="alfa-cart-item__details">
                     <div className="alfa-cart-item__top">
                       <div>
-                        <h3 className="alfa-cart-item__title">
-                          {item.name}{' '}
-                          <span className="alfa-cart-item__conc">
-                            {item.concentration}
-                          </span>
-                        </h3>
-                        <p className="alfa-cart-item__volume">{item.volumeLabel}</p>
+                        <h3 className="alfa-cart-item__title">{item.name}</h3>
+                        <p className="alfa-cart-item__volume">
+                          {formatBRL(item.unitPrice)} cada
+                        </p>
                       </div>
 
                       <button
@@ -286,7 +265,7 @@ export function CartDrawer() {
                             }),
                           )
                         }
-                        aria-label={`Remover ${item.name} ${item.volumeLabel}`}
+                        aria-label={`Remover ${item.name}`}
                       >
                         <Trash2 size={15} strokeWidth={1.5} />
                       </button>
@@ -338,18 +317,51 @@ export function CartDrawer() {
 
             <div className="alfa-cart-footer">
               <div className="alfa-cart-subtotal">
-                <span>Subtotal</span>
+                <span>Subtotal ({cartCount} {cartCount === 1 ? 'item' : 'itens'})</span>
                 <strong>{formatBRL(subtotal)}</strong>
               </div>
               <p className="alfa-cart-note">
-                Frete e amostras cortesia calculados na etapa seguinte.
+                Ao finalizar, sua lista organizada será aberta no WhatsApp oficial da Alfa Absolute.
               </p>
+
+              {whatsappNotice && (
+                <p className="alfa-cart-note" role="status" style={{ color: 'var(--alfa-wood-dark)' }}>
+                  {whatsappNotice}
+                </p>
+              )}
+
               <button
                 type="button"
                 className="alfa-cart-checkout-btn"
-                onClick={handleCheckout}
+                onClick={handleWhatsAppCheckout}
+                disabled={!hasWhatsApp}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  opacity: hasWhatsApp ? 1 : 0.6,
+                }}
               >
-                Finalizar compra
+                <MessageCircle size={16} strokeWidth={1.7} aria-hidden="true" />
+                <span>Finalizar no WhatsApp</span>
+              </button>
+
+              <button
+                type="button"
+                className="alfa-cart-clear-link"
+                onClick={() => dispatch(clearCart())}
+                style={{
+                  fontSize: 11,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'var(--alfa-text-muted)',
+                  marginTop: 4,
+                  textDecoration: 'underline',
+                  textUnderlineOffset: 3,
+                }}
+              >
+                Limpar sacola
               </button>
             </div>
           </>

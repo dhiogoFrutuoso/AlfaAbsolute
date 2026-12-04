@@ -1,6 +1,6 @@
 import { recordSecurityLog } from '../_lib/audit.js';
 import { getCollections } from '../_lib/db.js';
-import { toPublicUser } from '../_lib/models.js';
+import { CURRENT_TERMS_VERSION, toPublicUser } from '../_lib/models.js';
 import { verifyDummyPassword, verifyPassword } from '../_lib/password.js';
 import {
   checkRateLimit,
@@ -12,9 +12,11 @@ import { verifyRecaptchaV3 } from '../_lib/recaptcha.js';
 import { getClientIp, stripUnsafeMongoKeys } from '../_lib/sanitize.js';
 import { AppError, withApiHandler } from '../_lib/security.js';
 import { issueSession } from '../_lib/session.js';
+import { clearAuthCookies } from '../_lib/tokens.js';
 import { loginSchema } from '../_lib/validation.js';
 
 const GENERIC_AUTH_ERROR = 'E-mail ou senha inválidos.';
+const NEW_USER_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 export default withApiHandler(
   {
@@ -86,7 +88,7 @@ export default withApiHandler(
       );
     }
 
-    const { users } = await getCollections();
+    const { users, authEvents } = await getCollections();
     const user = await users.findOne({ email: normalizedEmail });
 
     // Timing-attack & enumeration protection: always execute bcrypt comparison
@@ -103,6 +105,23 @@ export default withApiHandler(
         },
       });
       throw new AppError(401, GENERIC_AUTH_ERROR, 'INVALID_CREDENTIALS');
+    }
+
+    if (user.isBlocked === true) {
+      await verifyDummyPassword(password);
+      clearAuthCookies(res);
+      await recordSecurityLog({
+        req,
+        event: 'BLOCKED_ACCOUNT_LOGIN',
+        userId: user._id,
+        email: user.email,
+        metadata: { reason: 'account_blocked' },
+      });
+      throw new AppError(
+        403,
+        'Esta conta foi bloqueada. Entre em contato pelo WhatsApp oficial.',
+        'ACCOUNT_BLOCKED',
+      );
     }
 
     const passwordValid = await verifyPassword(password, user.passwordHash);
@@ -127,8 +146,25 @@ export default withApiHandler(
     const now = new Date();
     await users.updateOne(
       { _id: user._id },
-      { $set: { lastLoginAt: now, updatedAt: now } },
+      {
+        $set: {
+          lastLoginAt: now,
+          updatedAt: now,
+          termsAccepted: true,
+          termsVersion: CURRENT_TERMS_VERSION,
+          termsAcceptedAt: user.termsAcceptedAt ?? now,
+          lastTermsAcceptedAt: now,
+        },
+      },
     );
+
+    const isNewUserLogin = now.getTime() - user.createdAt.getTime() <= NEW_USER_WINDOW_MS;
+    await authEvents.insertOne({
+      type: 'login',
+      userId: user._id,
+      isNewUserLogin,
+      createdAt: now,
+    });
 
     await issueSession(req, res, user);
 
@@ -137,7 +173,7 @@ export default withApiHandler(
       event: 'LOGIN_SUCCESS',
       userId: user._id,
       email: user.email,
-      metadata: { recaptchaScore: recaptcha.score },
+      metadata: { recaptchaScore: recaptcha.score, termsVersion: CURRENT_TERMS_VERSION },
     });
 
     res.status(200).json({

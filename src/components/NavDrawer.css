@@ -20,7 +20,7 @@
   flex-direction: column;
   overflow: hidden;
   transition: max-width var(--alfa-transition);
-  animation: alfaNavIn 220ms var(--alfa-transition);
+  animation: alfaNavIn 220ms var(--alfa-ease) both;
 }
 
 .alfa-nav-drawer.is-expanded {
@@ -186,7 +186,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 420ms var(--alfa-transition);
+  transition: transform 420ms var(--alfa-ease);
 }
 
 .alfa-iconic-tile:hover .alfa-iconic-tile__media {

@@ -1,7 +1,7 @@
 import { MongoServerError, ObjectId } from 'mongodb';
 import { recordSecurityLog } from '../_lib/audit.js';
 import { getCollections } from '../_lib/db.js';
-import { toPublicUser, type UserDocument } from '../_lib/models.js';
+import { CURRENT_TERMS_VERSION, toPublicUser, type UserDocument } from '../_lib/models.js';
 import { hashPassword } from '../_lib/password.js';
 import { checkRateLimit } from '../_lib/rateLimit.js';
 import { verifyRecaptchaV3 } from '../_lib/recaptcha.js';
@@ -62,7 +62,7 @@ export default withApiHandler(
       );
     }
 
-    const { users } = await getCollections();
+    const { users, authEvents } = await getCollections();
     const normalizedEmail = email.toLowerCase();
     const usernameLower = username.toLowerCase();
 
@@ -93,6 +93,12 @@ export default withApiHandler(
       passwordHash,
       role: 'user',
       isActive: true,
+      isBlocked: false,
+      blockedAt: null,
+      termsAccepted: true,
+      termsVersion: CURRENT_TERMS_VERSION,
+      termsAcceptedAt: now,
+      lastTermsAcceptedAt: now,
       createdAt: now,
       updatedAt: now,
       lastLoginAt: now,
@@ -111,6 +117,13 @@ export default withApiHandler(
       throw error;
     }
 
+    await authEvents.insertOne({
+      type: 'register',
+      userId: newUser._id,
+      isNewUserLogin: true,
+      createdAt: now,
+    });
+
     await issueSession(req, res, newUser);
 
     await recordSecurityLog({
@@ -118,7 +131,7 @@ export default withApiHandler(
       event: 'REGISTER_SUCCESS',
       userId: newUser._id,
       email: newUser.email,
-      metadata: { recaptchaScore: recaptcha.score },
+      metadata: { recaptchaScore: recaptcha.score, termsVersion: CURRENT_TERMS_VERSION },
     });
 
     res.status(201).json({

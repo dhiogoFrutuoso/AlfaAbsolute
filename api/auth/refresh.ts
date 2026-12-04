@@ -66,7 +66,29 @@ export default withApiHandler(
     }
 
     const user = await users.findOne({ _id: storedToken.userId });
-    if (!user || !user.isActive) {
+    if (!user) {
+      await refreshTokens.updateMany(
+        { userId: storedToken.userId, revokedAt: null },
+        { $set: { revokedAt: new Date() } },
+      );
+      clearAuthCookies(res);
+      throw new AppError(401, 'Conta indisponível.', 'ACCOUNT_INACTIVE');
+    }
+
+    if (user.isBlocked === true) {
+      await refreshTokens.updateMany(
+        { userId: storedToken.userId, revokedAt: null },
+        { $set: { revokedAt: new Date() } },
+      );
+      clearAuthCookies(res);
+      throw new AppError(
+        403,
+        'Sua conta foi bloqueada por motivos de segurança.',
+        'ACCOUNT_BLOCKED',
+      );
+    }
+
+    if (!user.isActive) {
       await refreshTokens.updateMany(
         { userId: storedToken.userId, revokedAt: null },
         { $set: { revokedAt: new Date() } },

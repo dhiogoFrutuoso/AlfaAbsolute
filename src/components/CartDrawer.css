@@ -18,7 +18,18 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: alfaRightDrawerIn 220ms var(--alfa-transition);
+  animation: alfaRightDrawerIn 220ms var(--alfa-ease) both;
+}
+
+@keyframes alfaRightDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .alfa-cart-drawer__header {
@@ -109,7 +120,7 @@
 .alfa-cart-gift__fill {
   height: 100%;
   background-color: var(--alfa-wood);
-  transition: width 300ms var(--alfa-transition);
+  transition: width 300ms var(--alfa-ease);
 }
 
 .alfa-cart-list {

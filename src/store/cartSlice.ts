@@ -1,15 +1,27 @@
 import { createSelector, createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import type { CartDrawerTab, CartItem } from '../types/fragrance';
+import type { PublicProduct } from '../types/storefront';
 import type { RootState } from './index';
 
-const CART_STORAGE_KEY = 'alfa_absolute_cart_v1';
+const CART_STORAGE_KEY = 'alfa_absolute_cart_v2';
 
 interface CartState {
   items: CartItem[];
   isDrawerOpen: boolean;
   activeTab: CartDrawerTab;
   quickBuyProductId: string | null;
+}
+
+interface StoredCartEntry {
+  productId: string;
+  sku: string;
+  quantity: number;
+  name?: string;
+  concentration?: string;
+  volumeLabel?: string;
+  unitPrice?: number;
+  image?: string;
 }
 
 function loadCartFromStorage(): CartItem[] {
@@ -19,15 +31,25 @@ function loadCartFromStorage(): CartItem[] {
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (item): item is CartItem =>
-        typeof item === 'object' &&
-        item !== null &&
-        typeof (item as CartItem).productId === 'string' &&
-        typeof (item as CartItem).sku === 'string' &&
-        typeof (item as CartItem).quantity === 'number' &&
-        (item as CartItem).quantity > 0,
-    );
+    return parsed
+      .filter(
+        (item): item is StoredCartEntry =>
+          typeof item === 'object' &&
+          item !== null &&
+          typeof (item as StoredCartEntry).productId === 'string' &&
+          typeof (item as StoredCartEntry).quantity === 'number' &&
+          (item as StoredCartEntry).quantity > 0,
+      )
+      .map((entry) => ({
+        productId: entry.productId,
+        sku: entry.sku || entry.productId,
+        name: entry.name || 'Produto ALFA',
+        concentration: entry.concentration || '',
+        volumeLabel: entry.volumeLabel || 'Unidade',
+        unitPrice: typeof entry.unitPrice === 'number' ? entry.unitPrice : 0,
+        quantity: Math.min(99, Math.max(1, Math.floor(entry.quantity))),
+        image: entry.image || '',
+      }));
   } catch {
     return [];
   }
@@ -36,7 +58,16 @@ function loadCartFromStorage(): CartItem[] {
 function saveCartToStorage(items: CartItem[]): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    // Store minimal identifiers + display metadata (prices are re-validated from API on load)
+    const compact: StoredCartEntry[] = items.map((item) => ({
+      productId: item.productId,
+      sku: item.sku,
+      quantity: item.quantity,
+      name: item.name,
+      unitPrice: item.unitPrice,
+      volumeLabel: item.volumeLabel,
+    }));
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(compact));
   } catch {
     // Ignore storage quota or private mode errors gracefully
   }
@@ -75,7 +106,10 @@ export const cartSlice = createSlice({
       );
 
       if (existing) {
-        existing.quantity += qtyToAdd;
+        existing.quantity = Math.min(99, existing.quantity + qtyToAdd);
+        existing.unitPrice = item.unitPrice;
+        existing.name = item.name;
+        existing.image = item.image;
       } else {
         state.items.push({
           ...item,
@@ -89,6 +123,29 @@ export const cartSlice = createSlice({
         state.activeTab = 'cart';
         state.isDrawerOpen = true;
       }
+    },
+    syncCartWithLiveProducts: (state, action: PayloadAction<PublicProduct[]>) => {
+      const liveMap = new Map(action.payload.map((p) => [p._id, p]));
+      const nextItems: CartItem[] = [];
+
+      for (const item of state.items) {
+        const live = liveMap.get(item.productId);
+        // Only keep items that still exist and are active
+        if (!live || live.status !== 'active') {
+          continue;
+        }
+        nextItems.push({
+          ...item,
+          name: live.title,
+          unitPrice: live.price,
+          image: live.images[0] ?? item.image,
+          concentration: live.isCombo ? 'Combo' : live.isOffer ? 'Oferta' : '',
+          volumeLabel: live.customCategoryName || (live.isCombo ? 'Combo' : live.isOffer ? 'Oferta' : 'Alfa Absolute'),
+        });
+      }
+
+      state.items = nextItems;
+      saveCartToStorage(state.items);
     },
     removeFromCart: (state, action: PayloadAction<CartItemIdentity>) => {
       const { productId, sku } = action.payload;
@@ -108,7 +165,7 @@ export const cartSlice = createSlice({
           (entry) => entry.productId === productId && entry.sku === sku,
         );
         if (target) {
-          target.quantity = quantity;
+          target.quantity = Math.min(99, quantity);
         }
       }
       saveCartToStorage(state.items);
@@ -140,6 +197,7 @@ export const cartSlice = createSlice({
 
 export const {
   addToCart,
+  syncCartWithLiveProducts,
   removeFromCart,
   updateQuantity,
   clearCart,

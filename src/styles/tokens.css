@@ -26,5 +26,6 @@
   --alfa-hairline: 1px solid var(--alfa-border);
   --alfa-hairline-dark: 1px solid var(--alfa-black);
   --alfa-shadow-drawer: 0 20px 50px rgba(17, 17, 17, 0.14);
-  --alfa-transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --alfa-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --alfa-transition: 220ms var(--alfa-ease);
 }

@@ -18,7 +18,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: alfaRightDrawerIn 220ms var(--alfa-transition);
+  animation: alfaRightDrawerIn 220ms var(--alfa-ease) both;
 }
 
 @keyframes alfaRightDrawerIn {

@@ -6,8 +6,13 @@ export interface AuthContextValue {
   isAuthenticated: boolean;
   isAdmin: boolean;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<AuthUser>;
-  register: (username: string, email: string, password: string) => Promise<AuthUser>;
+  login: (email: string, password: string, acceptedTerms: boolean) => Promise<AuthUser>;
+  register: (
+    username: string,
+    email: string,
+    password: string,
+    acceptedTerms: boolean,
+  ) => Promise<AuthUser>;
   logout: () => Promise<void>;
   refreshSession: () => Promise<AuthUser | null>;
 }
