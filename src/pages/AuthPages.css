@@ -1,12 +1,17 @@
 .alfa-auth-page {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: var(--alfa-bg);
+  overflow-x: clip;
 }
 
 .alfa-auth-main {
   flex: 1;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,6 +21,7 @@
 .alfa-auth-card {
   width: 100%;
   max-width: 448px;
+  min-width: 0;
   padding: 40px 36px;
   background-color: var(--alfa-bg);
   border: var(--alfa-hairline);

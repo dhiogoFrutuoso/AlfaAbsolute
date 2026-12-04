@@ -16,6 +16,9 @@ html {
   scroll-behavior: smooth;
   background-color: var(--alfa-bg);
   color: var(--alfa-text);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -24,7 +27,15 @@ body {
   line-height: 1.5;
   background-color: var(--alfa-bg);
   color: var(--alfa-text);
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img,

@@ -35,20 +35,29 @@
 }
 
 .alfa-admin-tabs {
+  width: 100%;
+  max-width: 100%;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   border-bottom: var(--alfa-hairline);
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.alfa-admin-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .alfa-admin-tab {
   position: relative;
+  flex-shrink: 0;
   padding: 12px 2px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--alfa-text-muted);
   white-space: nowrap;
@@ -266,8 +275,8 @@
 
 .alfa-admin-modal {
   width: 100%;
-  max-width: 720px;
-  max-height: 90vh;
+  max-width: min(720px, calc(100vw - 24px));
+  max-height: 90dvh;
   background-color: var(--alfa-bg);
   border: var(--alfa-hairline);
   border-radius: var(--alfa-radius-drawer);
@@ -584,6 +593,20 @@
 }
 
 @media (max-width: 640px) {
+  .alfa-period-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .alfa-security-filters {
+    width: 100%;
+  }
+
+  .alfa-security-filters .alfa-landing-select {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
   .alfa-form-grid {
     grid-template-columns: 1fr;
   }
@@ -594,6 +617,11 @@
 
   .alfa-modal-overlay {
     padding: 8px;
+  }
+
+  .alfa-admin-modal {
+    max-width: calc(100vw - 16px);
+    max-height: 92dvh;
   }
 
   .alfa-admin-modal__header,

@@ -1,4 +1,6 @@
 .alfa-landing-toolbar {
+  width: 100%;
+  max-width: 100%;
   padding: 18px 32px;
   border-bottom: var(--alfa-hairline);
   background-color: var(--alfa-bg);
@@ -16,8 +18,8 @@
 }
 
 .alfa-landing-search {
-  flex: 1;
-  min-width: 240px;
+  flex: 1 1 240px;
+  min-width: 0;
   max-width: 520px;
   height: 42px;
   padding: 0 12px;
@@ -268,6 +270,26 @@
 @media (max-width: 768px) {
   .alfa-landing-toolbar {
     padding: 14px 16px;
+  }
+
+  .alfa-landing-toolbar__top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .alfa-landing-search {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .alfa-landing-toolbar__controls {
+    width: 100%;
+  }
+
+  .alfa-landing-select {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .alfa-highlights-hero,

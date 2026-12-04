@@ -434,18 +434,43 @@
 
 @media (max-width: 768px) {
   .alfa-cart-overlay {
-    padding: 8px;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
   }
 
   .alfa-cart-drawer {
+    width: 100%;
     max-width: 100%;
+    height: 100%;
+    border-radius: 0;
   }
 
   .alfa-cart-drawer__header,
   .alfa-cart-gift,
   .alfa-cart-list,
-  .alfa-cart-footer {
+  .alfa-cart-footer,
+  .alfa-account-panel {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  .alfa-account-card {
+    padding: 24px 20px;
+    max-width: 100%;
+  }
+
+  .alfa-account-card__copy {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .alfa-account-card__actions {
+    flex-direction: column;
+  }
+
+  .alfa-account-card__btn {
+    width: 100%;
+    min-height: 44px;
   }
 }

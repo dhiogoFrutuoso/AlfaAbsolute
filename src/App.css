@@ -1,12 +1,18 @@
 .alfa-page {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: var(--alfa-bg);
+  overflow-x: clip;
 }
 
 .alfa-main {
   flex: 1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .alfa-page-intro {

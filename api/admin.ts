@@ -1,16 +1,16 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { recordSecurityLog } from '../_lib/audit.js';
-import { requireAdmin } from '../_lib/authMiddleware.js';
-import { getCollections } from '../_lib/db.js';
+import { recordSecurityLog } from './_lib/audit.js';
+import { requireAdmin } from './_lib/authMiddleware.js';
+import { getCollections } from './_lib/db.js';
 import {
   isProductOfferExpired,
   toPublicUser,
   type ProductDocument,
   type SecurityEventType,
-} from '../_lib/models.js';
-import { stripUnsafeMongoKeys } from '../_lib/sanitize.js';
-import { AppError, withApiHandler } from '../_lib/security.js';
+} from './_lib/models.js';
+import { stripUnsafeMongoKeys } from './_lib/sanitize.js';
+import { AppError, withApiHandler } from './_lib/security.js';
 import {
   blockUserSchema,
   featuredProductsSchema,
@@ -19,29 +19,31 @@ import {
   updateProductStatusSchema,
   validateWebpDataUrl,
   type ProductInput,
-} from '../_lib/validation.js';
+} from './_lib/validation.js';
 
 const FOUR_MB = 4 * 1024 * 1024;
 const TEN_KB = 10 * 1024;
 
 function getAdminSegments(req: VercelRequest): string[] {
+  const queryRoute = req.query.__route;
+  if (typeof queryRoute === 'string' && queryRoute.trim()) {
+    let decoded = queryRoute;
+    try {
+      decoded = decodeURIComponent(queryRoute);
+    } catch {
+      // Keep raw string if malformed encoding
+    }
+    return decoded
+      .split('/')
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
   const pathname = (req.url ?? '').split('?')[0] ?? '';
   const stripped = pathname.replace(/^\/api\/admin\/?/, '');
-  if (stripped) {
-    return stripped
-      .split('/')
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }
-  const slug = req.query['...slug'] ?? req.query.slug;
-  if (Array.isArray(slug)) return slug.filter(Boolean);
-  if (typeof slug === 'string' && slug.trim()) {
-    return slug
-      .split('/')
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }
-  return [];
+  return stripped
+    .split('/')
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
 function isProductWriteRoute(req: VercelRequest): boolean {
@@ -60,7 +62,6 @@ function getPeriodStart(period: string): Date | null {
   const now = new Date();
   switch (period) {
     case 'today': {
-      // Start of current day in America/Sao_Paulo (UTC-3)
       const shifted = new Date(now.getTime() - 3 * 60 * 60 * 1000);
       shifted.setUTCHours(0, 0, 0, 0);
       return new Date(shifted.getTime() + 3 * 60 * 60 * 1000);
@@ -140,7 +141,6 @@ function serializeAdminProduct(doc: ProductDocument, whatsappClicksCount: number
 }
 
 async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Promise<void> {
-  // Always enforce strict private no-store cache headers on /api/admin/*
   res.setHeader('Cache-Control', 'no-store, private');
 
   const adminUser = await requireAdmin(req, res);
@@ -149,9 +149,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
 
   const [resource, second, third] = segments;
 
-  // ---------------------------------------------------------------------------
-  // GET /api/admin/overview (legacy compatibility)
-  // ---------------------------------------------------------------------------
   if (resource === 'overview' && method === 'GET' && segments.length === 1) {
     const { users, refreshTokens, securityLogs } = await getCollections();
     const now = new Date();
@@ -192,9 +189,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
     return;
   }
 
-  // ---------------------------------------------------------------------------
-  // GET /api/admin/dashboard?period=today|7d|30d|all
-  // ---------------------------------------------------------------------------
   if (resource === 'dashboard' && method === 'GET' && segments.length === 1) {
     const periodParam = typeof req.query.period === 'string' ? req.query.period : '7d';
     const period = ['today', '7d', '30d', 'all'].includes(periodParam) ? periodParam : '7d';
@@ -298,13 +292,9 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
     return;
   }
 
-  // ---------------------------------------------------------------------------
-  // PRODUCTS: /api/admin/products...
-  // ---------------------------------------------------------------------------
   if (resource === 'products') {
     const { products, whatsappClicks } = await getCollections();
 
-    // GET /api/admin/products
     if (method === 'GET' && segments.length === 1) {
       const now = new Date();
       const [docs, clickCountsAgg] = await Promise.all([
@@ -335,10 +325,8 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
       return;
     }
 
-    // POST /api/admin/products
     if (method === 'POST' && segments.length === 1) {
       const sanitizedBody = stripUnsafeMongoKeys(req.body);
-      // Explicit binary check log on suspicious image uploads
       if (
         sanitizedBody &&
         typeof sanitizedBody === 'object' &&
@@ -380,14 +368,12 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
       return;
     }
 
-    // Routes requiring :id
     const productId = second ?? '';
     if (!ObjectId.isValid(productId)) {
       throw new AppError(400, 'ID de produto inválido.', 'INVALID_PRODUCT_ID');
     }
     const objectId = new ObjectId(productId);
 
-    // PUT /api/admin/products/:id
     if (method === 'PUT' && segments.length === 2) {
       const sanitizedBody = stripUnsafeMongoKeys(req.body);
       const parsed = productInputSchema.parse(sanitizedBody);
@@ -396,12 +382,7 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
 
       const updated = await products.findOneAndUpdate(
         { _id: objectId },
-        {
-          $set: {
-            ...fields,
-            updatedAt: now,
-          },
-        },
+        { $set: { ...fields, updatedAt: now } },
         { returnDocument: 'after' },
       );
 
@@ -416,14 +397,12 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
       return;
     }
 
-    // DELETE /api/admin/products/:id
     if (method === 'DELETE' && segments.length === 2) {
       const deleted = await products.findOneAndDelete({ _id: objectId });
       if (!deleted) {
         throw new AppError(404, 'Produto não encontrado.', 'PRODUCT_NOT_FOUND');
       }
 
-      // If it was in Featured Products, re-index remaining featured items cleanly
       if (deleted.isFeatured) {
         const remainingFeatured = await products
           .find({ isFeatured: true }, { projection: { _id: 1 } })
@@ -445,7 +424,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
       return;
     }
 
-    // PATCH /api/admin/products/:id/status
     if (method === 'PATCH' && segments.length === 3 && third === 'status') {
       const sanitizedBody = stripUnsafeMongoKeys(req.body);
       const { status } = updateProductStatusSchema.parse(sanitizedBody);
@@ -468,7 +446,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
       return;
     }
 
-    // POST /api/admin/products/:id/duplicate
     if (method === 'POST' && segments.length === 3 && third === 'duplicate') {
       const source = await products.findOne({ _id: objectId });
       if (!source) {
@@ -507,9 +484,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // PUT /api/admin/featured-products
-  // ---------------------------------------------------------------------------
   if (resource === 'featured-products' && method === 'PUT' && segments.length === 1) {
     const sanitizedBody = stripUnsafeMongoKeys(req.body);
     const { productIds } = featuredProductsSchema.parse(sanitizedBody);
@@ -536,7 +510,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
     }
 
     const now = new Date();
-    // Atomic bulk reset + ordered assignment
     await products.updateMany(
       { _id: { $nin: objectIds }, isFeatured: true },
       { $set: { isFeatured: false, featuredOrder: null, updatedAt: now } },
@@ -566,13 +539,9 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
     return;
   }
 
-  // ---------------------------------------------------------------------------
-  // USERS: GET /api/admin/users & PATCH /api/admin/users/:id/block
-  // ---------------------------------------------------------------------------
   if (resource === 'users') {
     const { users, refreshTokens } = await getCollections();
 
-    // GET /api/admin/users
     if (method === 'GET' && segments.length === 1) {
       const page = Math.max(1, Number.parseInt(String(req.query.page ?? '1'), 10) || 1);
       const limit = Math.min(50, Math.max(5, Number.parseInt(String(req.query.limit ?? '20'), 10) || 20));
@@ -643,7 +612,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
       return;
     }
 
-    // PATCH /api/admin/users/:id/block
     if (method === 'PATCH' && segments.length === 3 && third === 'block') {
       const targetId = second ?? '';
       if (!ObjectId.isValid(targetId)) {
@@ -710,9 +678,6 @@ async function handleAdminRequest(req: VercelRequest, res: VercelResponse): Prom
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // GET /api/admin/security-alerts?type=all|...&period=24h|7d
-  // ---------------------------------------------------------------------------
   if (resource === 'security-alerts' && method === 'GET' && segments.length === 1) {
     const { securityLogs } = await getCollections();
     const typeFilter = typeof req.query.type === 'string' ? req.query.type : 'all';

@@ -243,7 +243,24 @@
 
 @media (max-width: 768px) {
   .alfa-nav-overlay {
-    padding: 8px;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .alfa-nav-drawer,
+  .alfa-nav-drawer.is-expanded {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .alfa-nav-drawer__header,
+  .alfa-nav-body,
+  .alfa-nav-mega {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .alfa-nav-iconics {

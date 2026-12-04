@@ -2,6 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 40;
+  width: 100%;
+  max-width: 100%;
   background-color: var(--alfa-bg);
 }
 
@@ -243,25 +245,40 @@
 
 @media (max-width: 768px) {
   .alfa-announcement {
-    height: 38px;
-    padding: 0 12px;
+    height: auto;
+    min-height: 38px;
+    padding: 6px 12px;
   }
 
   .alfa-announcement__text {
     font-size: 10px;
-    gap: 6px;
+    gap: 4px 6px;
   }
 
   .alfa-navbar {
     height: 58px;
-    padding: 0 16px;
-  }
-
-  .alfa-navbar__right {
+    padding: 0 12px;
+    grid-template-columns: auto 1fr auto;
     gap: 8px;
   }
 
+  .alfa-navbar__left,
+  .alfa-navbar__center,
+  .alfa-navbar__right {
+    min-width: 0;
+  }
+
+  .alfa-navbar__right {
+    gap: 4px;
+  }
+
+  .alfa-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
   .alfa-dashboard-btn {
+    height: 30px;
     padding: 0 8px;
     font-size: 10px;
   }
@@ -271,9 +288,9 @@
   }
 
   .alfa-wordmark {
-    font-size: 23px;
-    letter-spacing: 0.24em;
-    padding-left: 0.24em;
+    font-size: 22px;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
   }
 
   .alfa-search-bar {

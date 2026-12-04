@@ -1,6 +1,9 @@
 .alfa-carousel-section {
+  width: 100%;
+  max-width: 100%;
   padding: 40px 32px;
   border-bottom: var(--alfa-hairline);
+  overflow-x: clip;
 }
 
 .alfa-carousel-section.is-highlight {

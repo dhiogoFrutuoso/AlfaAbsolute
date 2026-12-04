@@ -1,14 +1,18 @@
 .alfa-admin-page {
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background-color: var(--alfa-bg);
+  overflow-x: clip;
 }
 
 .alfa-admin-main {
   flex: 1;
   max-width: 1200px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 36px 32px 64px;
 }
@@ -21,7 +25,11 @@
   gap: 20px;
   padding-bottom: 24px;
   border-bottom: var(--alfa-hairline);
-  margin-bottom: 32px;
+  margin-bottom: 28px;
+}
+
+.alfa-admin-header > div {
+  min-width: 0;
 }
 
 .alfa-admin-header__eyebrow {
@@ -35,29 +43,35 @@
 
 .alfa-admin-header__title {
   font-family: var(--alfa-font-serif);
-  font-size: clamp(30px, 3.5vw, 42px);
+  font-size: clamp(28px, 3.5vw, 42px);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.12;
   color: var(--alfa-black);
+  overflow-wrap: break-word;
 }
 
 .alfa-admin-header__sub {
   margin-top: 8px;
   font-size: 13px;
   color: var(--alfa-text-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .alfa-admin-header__actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .alfa-admin-btn {
-  height: 40px;
-  padding: 0 18px;
+  min-height: 40px;
+  height: auto;
+  padding: 9px 16px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   border-radius: var(--alfa-radius-chip);
   border: var(--alfa-hairline);
@@ -66,6 +80,8 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-align: center;
   text-transform: uppercase;
   transition: border-color var(--alfa-transition), color var(--alfa-transition), background-color var(--alfa-transition);
 }
@@ -113,6 +129,9 @@
 }
 
 .alfa-admin-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border: var(--alfa-hairline);
   padding: 24px;
   background-color: var(--alfa-bg);
@@ -127,7 +146,10 @@
 }
 
 .alfa-admin-table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .alfa-admin-table {
@@ -175,12 +197,46 @@
   }
 }
 
+@media (max-width: 768px) {
+  .alfa-admin-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .alfa-admin-header__actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .alfa-admin-header__actions .alfa-admin-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 11px;
+    white-space: normal;
+  }
+}
+
 @media (max-width: 640px) {
   .alfa-admin-main {
     padding: 24px 16px 48px;
   }
 
+  .alfa-admin-section {
+    padding: 18px 16px;
+  }
+
   .alfa-admin-metrics {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .alfa-admin-header__actions .alfa-admin-btn--primary,
+  .alfa-admin-header__actions .alfa-admin-btn--wood {
+    grid-column: 1 / -1;
   }
 }

@@ -1,4 +1,6 @@
 .alfa-benefits {
+  width: 100%;
+  max-width: 100%;
   border-top: 1px solid var(--alfa-border);
   border-bottom: 1px solid var(--alfa-border);
   background-color: var(--alfa-bg);
@@ -42,8 +44,11 @@
 }
 
 .alfa-footer {
+  width: 100%;
+  max-width: 100%;
   background-color: var(--alfa-bg);
   padding: 64px 32px 36px;
+  overflow-x: clip;
 }
 
 .alfa-footer__top {
@@ -52,6 +57,12 @@
   gap: 64px;
   padding-bottom: 56px;
   border-bottom: var(--alfa-hairline);
+}
+
+.alfa-footer__newsletter,
+.alfa-footer__columns,
+.alfa-footer__col {
+  min-width: 0;
 }
 
 .alfa-footer__eyebrow {
@@ -246,6 +257,7 @@
 
 .alfa-concierge-popover {
   width: 280px;
+  max-width: calc(100vw - 32px);
   padding: 16px;
   background-color: var(--alfa-bg);
   border: 1px solid var(--alfa-border);
@@ -312,6 +324,18 @@
 
   .alfa-newsletter-form {
     flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .alfa-newsletter-input,
+  .alfa-newsletter-submit {
+    width: 100%;
+  }
+
+  .alfa-concierge-wrap {
+    right: 14px;
+    bottom: 14px;
   }
 
   .alfa-footer__columns {
