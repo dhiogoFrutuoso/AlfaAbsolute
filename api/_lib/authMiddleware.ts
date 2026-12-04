@@ -1,10 +1,10 @@
 import type { VercelRequest } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { recordSecurityLog } from './audit';
-import { getCollections } from './db';
-import type { UserDocument } from './models';
-import { AppError } from './security';
-import { ACCESS_TOKEN_COOKIE, parseCookies, verifyAccessToken, type AccessTokenPayload } from './tokens';
+import { recordSecurityLog } from './audit.js';
+import { getCollections } from './db.js';
+import type { UserDocument } from './models.js';
+import { AppError } from './security.js';
+import { ACCESS_TOKEN_COOKIE, parseCookies, verifyAccessToken, type AccessTokenPayload } from './tokens.js';
 
 export interface AuthenticatedContext {
   token: AccessTokenPayload;

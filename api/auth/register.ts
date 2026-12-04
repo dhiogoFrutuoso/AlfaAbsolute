@@ -1,14 +1,14 @@
 import { MongoServerError, ObjectId } from 'mongodb';
-import { recordSecurityLog } from '../_lib/audit';
-import { getCollections } from '../_lib/db';
-import { toPublicUser, type UserDocument } from '../_lib/models';
-import { hashPassword } from '../_lib/password';
-import { checkRateLimit } from '../_lib/rateLimit';
-import { verifyRecaptchaV3 } from '../_lib/recaptcha';
-import { getClientIp, stripUnsafeMongoKeys } from '../_lib/sanitize';
-import { AppError, withApiHandler } from '../_lib/security';
-import { issueSession } from '../_lib/session';
-import { registerSchema } from '../_lib/validation';
+import { recordSecurityLog } from '../_lib/audit.js';
+import { getCollections } from '../_lib/db.js';
+import { toPublicUser, type UserDocument } from '../_lib/models.js';
+import { hashPassword } from '../_lib/password.js';
+import { checkRateLimit } from '../_lib/rateLimit.js';
+import { verifyRecaptchaV3 } from '../_lib/recaptcha.js';
+import { getClientIp, stripUnsafeMongoKeys } from '../_lib/sanitize.js';
+import { AppError, withApiHandler } from '../_lib/security.js';
+import { issueSession } from '../_lib/session.js';
+import { registerSchema } from '../_lib/validation.js';
 
 export default withApiHandler(
   {

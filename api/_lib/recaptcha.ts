@@ -2,7 +2,7 @@ import {
   getAllowedRecaptchaHostnames,
   getRecaptchaMinScore,
   getRequiredEnv,
-} from './env';
+} from './env.js';
 
 interface RecaptchaSiteVerifyResponse {
   success: boolean;

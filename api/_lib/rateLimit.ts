@@ -1,5 +1,5 @@
-import { getCollections } from './db';
-import { getUpstashConfig } from './env';
+import { getCollections } from './db.js';
+import { getUpstashConfig } from './env.js';
 
 export interface RateLimitResult {
   allowed: boolean;

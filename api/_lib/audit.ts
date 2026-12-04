@@ -1,8 +1,8 @@
 import type { VercelRequest } from '@vercel/node';
 import type { ObjectId } from 'mongodb';
-import { getCollections } from './db';
-import type { SecurityEventType } from './models';
-import { getClientIp, getUserAgent, maskSensitiveData } from './sanitize';
+import { getCollections } from './db.js';
+import type { SecurityEventType } from './models.js';
+import { getClientIp, getUserAgent, maskSensitiveData } from './sanitize.js';
 
 const SECURITY_LOG_TTL_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
 

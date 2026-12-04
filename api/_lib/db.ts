@@ -1,12 +1,12 @@
 import { MongoClient, type Collection, type Db } from 'mongodb';
-import { getMongoDbName, getRequiredEnv } from './env';
+import { getMongoDbName, getRequiredEnv } from './env.js';
 import type {
   LoginLockoutDocument,
   RateLimitDocument,
   RefreshTokenDocument,
   SecurityLogDocument,
   UserDocument,
-} from './models';
+} from './models.js';
 
 declare global {
   var __alfaMongoClientPromise: Promise<MongoClient> | undefined;

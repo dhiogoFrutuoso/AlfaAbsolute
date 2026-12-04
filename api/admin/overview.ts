@@ -1,7 +1,7 @@
-import { requireAdmin } from '../_lib/authMiddleware';
-import { getCollections } from '../_lib/db';
-import { toPublicUser } from '../_lib/models';
-import { withApiHandler } from '../_lib/security';
+import { requireAdmin } from '../_lib/authMiddleware.js';
+import { getCollections } from '../_lib/db.js';
+import { toPublicUser } from '../_lib/models.js';
+import { withApiHandler } from '../_lib/security.js';
 
 /**
  * Base admin endpoint protected by requireAuth + real-time MongoDB requireAdmin check.

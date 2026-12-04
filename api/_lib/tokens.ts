@@ -1,8 +1,8 @@
 import { createHash, randomBytes } from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { SignJWT, jwtVerify } from 'jose';
-import { getRequiredEnv, isProduction } from './env';
-import type { UserRole } from './models';
+import { getRequiredEnv, isProduction } from './env.js';
+import type { UserRole } from './models.js';
 
 export const ACCESS_TOKEN_COOKIE = 'alfa_access_token';
 export const REFRESH_TOKEN_COOKIE = 'alfa_refresh_token';

@@ -1,14 +1,14 @@
-import { recordSecurityLog } from '../_lib/audit';
-import { getCollections } from '../_lib/db';
-import { toPublicUser } from '../_lib/models';
-import { AppError, withApiHandler } from '../_lib/security';
-import { issueSession } from '../_lib/session';
+import { recordSecurityLog } from '../_lib/audit.js';
+import { getCollections } from '../_lib/db.js';
+import { toPublicUser } from '../_lib/models.js';
+import { AppError, withApiHandler } from '../_lib/security.js';
+import { issueSession } from '../_lib/session.js';
 import {
   REFRESH_TOKEN_COOKIE,
   clearAuthCookies,
   hashToken,
   parseCookies,
-} from '../_lib/tokens';
+} from '../_lib/tokens.js';
 
 export default withApiHandler(
   {

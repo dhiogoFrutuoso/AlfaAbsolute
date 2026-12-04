@@ -34,16 +34,30 @@ function buildUrl(path: string): string {
 async function parseErrorResponse(response: Response): Promise<ApiError> {
   try {
     const data = (await response.json()) as {
-      error?: string;
+      error?: string | { message?: string; code?: string };
+      message?: string;
       code?: string;
       field?: string;
     };
-    return new ApiError(
-      response.status,
-      data.error || 'Não foi possível concluir sua solicitação.',
-      data.code || 'API_ERROR',
-      data.field,
-    );
+
+    const rawError = data.error;
+    const message =
+      typeof rawError === 'string' && rawError.trim()
+        ? rawError
+        : typeof rawError === 'object' && rawError !== null && typeof rawError.message === 'string'
+          ? rawError.message
+          : typeof data.message === 'string' && data.message.trim()
+            ? data.message
+            : 'Não foi possível concluir sua solicitação.';
+
+    const code =
+      typeof data.code === 'string'
+        ? data.code
+        : typeof rawError === 'object' && rawError !== null && typeof rawError.code === 'string'
+          ? rawError.code
+          : 'API_ERROR';
+
+    return new ApiError(response.status, message, code, data.field);
   } catch {
     return new ApiError(
       response.status,

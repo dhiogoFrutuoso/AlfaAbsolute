@@ -1,7 +1,7 @@
-import { requireAuth } from '../_lib/authMiddleware';
-import { getCollections } from '../_lib/db';
-import { toPublicUser } from '../_lib/models';
-import { AppError, withApiHandler } from '../_lib/security';
+import { requireAuth } from '../_lib/authMiddleware.js';
+import { getCollections } from '../_lib/db.js';
+import { toPublicUser } from '../_lib/models.js';
+import { AppError, withApiHandler } from '../_lib/security.js';
 
 export default withApiHandler(
   {

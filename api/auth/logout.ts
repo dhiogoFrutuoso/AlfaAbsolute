@@ -1,12 +1,12 @@
-import { recordSecurityLog } from '../_lib/audit';
-import { getCollections } from '../_lib/db';
-import { withApiHandler } from '../_lib/security';
+import { recordSecurityLog } from '../_lib/audit.js';
+import { getCollections } from '../_lib/db.js';
+import { withApiHandler } from '../_lib/security.js';
 import {
   REFRESH_TOKEN_COOKIE,
   clearAuthCookies,
   hashToken,
   parseCookies,
-} from '../_lib/tokens';
+} from '../_lib/tokens.js';
 
 export default withApiHandler(
   {

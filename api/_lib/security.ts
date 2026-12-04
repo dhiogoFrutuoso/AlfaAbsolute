@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ZodError } from 'zod';
-import { recordSecurityLog } from './audit';
-import { getAllowedOrigins, isProduction } from './env';
-import { checkRateLimit } from './rateLimit';
-import { getClientIp, hasDuplicateQueryParams, hasUnsafeMongoKeys } from './sanitize';
+import { recordSecurityLog } from './audit.js';
+import { getAllowedOrigins, isProduction } from './env.js';
+import { checkRateLimit } from './rateLimit.js';
+import { getClientIp, hasDuplicateQueryParams, hasUnsafeMongoKeys } from './sanitize.js';
 
 export class AppError extends Error {
   statusCode: number;

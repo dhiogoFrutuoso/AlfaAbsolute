@@ -1,18 +1,18 @@
-import { recordSecurityLog } from '../_lib/audit';
-import { getCollections } from '../_lib/db';
-import { toPublicUser } from '../_lib/models';
-import { verifyDummyPassword, verifyPassword } from '../_lib/password';
+import { recordSecurityLog } from '../_lib/audit.js';
+import { getCollections } from '../_lib/db.js';
+import { toPublicUser } from '../_lib/models.js';
+import { verifyDummyPassword, verifyPassword } from '../_lib/password.js';
 import {
   checkRateLimit,
   clearEmailLockout,
   getEmailLockoutStatus,
   recordFailedLoginAttempt,
-} from '../_lib/rateLimit';
-import { verifyRecaptchaV3 } from '../_lib/recaptcha';
-import { getClientIp, stripUnsafeMongoKeys } from '../_lib/sanitize';
-import { AppError, withApiHandler } from '../_lib/security';
-import { issueSession } from '../_lib/session';
-import { loginSchema } from '../_lib/validation';
+} from '../_lib/rateLimit.js';
+import { verifyRecaptchaV3 } from '../_lib/recaptcha.js';
+import { getClientIp, stripUnsafeMongoKeys } from '../_lib/sanitize.js';
+import { AppError, withApiHandler } from '../_lib/security.js';
+import { issueSession } from '../_lib/session.js';
+import { loginSchema } from '../_lib/validation.js';
 
 const GENERIC_AUTH_ERROR = 'E-mail ou senha inválidos.';
 
